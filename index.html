@@ -26,7 +26,7 @@
 .message-types button:focus-visible,.buttons button:focus-visible{outline:3px solid #fff08a;outline-offset:2px}
 .help{font-size:12px;color:#d9d9d9;margin-top:12px}
 @media(max-width:600px){.marquee-track{font-size:clamp(7px,2.1vw,13px)}.marquee{border-width:1px}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:22.5s}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:12.5s}}
 /* QUOTE CHALLENGE SCROLLING BANNER */
 .qc-banner{width:100%;overflow:hidden;background:transparent;border:2px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
 .qc-banner-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:qc-scroll 22s linear infinite}
@@ -137,7 +137,7 @@ body{overflow-wrap:break-word}
   <a class="door-link door-one" href="one-player.html" aria-label="Enter one-player game" title="ADMIT ONE"></a>
 <a class="door-link door-two" href="two-player.html" aria-label="Enter two-player game" title="ADMIT TWO"></a>
   <a class="secret-portrait" href="bonus.html" aria-label="Secret bonus room"><img src="secret-portrait.png" alt=""></a>
-  <button class="freddy" type="button" aria-label="Freddy the dog, hover to see him stand" title="Freddy"><img class="sitting" src="freddy-sitting.png" alt=""><img class="standing" src="freddy-standing.png" alt=""></button>
+  <button class="freddy" type="button" aria-label="Freddy the dog, hover to see him stand" title="Freddy"><img class="sitting" src="freddy-sitting.png" alt=""><img class="standing" src="fscrolling_marquee_scrolls..._Qc_Challener_in_red_text.mp4" alt=""></button>
   <span class="robot-glow" tabindex="0" role="img" aria-label="Robot with glowing eyes on hover"></span>
   <button class="suggestions" id="openSuggestions" aria-label="Open suggestions and bug report form" title="Suggestions and bug reports"></button>
 </main>
@@ -223,7 +223,7 @@ const backdrop=document.getElementById('backdrop');
 const openBtn=document.getElementById('openSuggestions');
 const typeBug=document.getElementById('typeBug');
 const typeSuggestion=document.getElementById('typeSuggestion');
-function chooseType(type){
+//*)(function chooseType(type){
   const bug=type==='Bug Report';
   document.getElementById('subject').value=type;
   typeBug.setAttribute('aria-pressed',String(bug));
