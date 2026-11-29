@@ -1,9 +1,15 @@
+runs:
+  using: 'node24'
+  main: 'main.js'
+
 run-name: Deploy to ${{ inputs.deploy_target }} by @${{ github.actor }}
 name: Deploy static content to Pages
 
 on:
   # Runs on pushes targeting the default branch
-  push:
+  push:runs:
+  using: 'node24'
+  main: 'main.js'
     branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
