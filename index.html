@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="https://jtack6769.github.io/Quote_challenge/">
-<title>Quote Challenge | Theater 7.5</title>
+<title>Quote Challenge Theater 8.0</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#03050b;color:#fff;font-family:system-ui,Arial,sans-serif}
-.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('file_00000000080881f5935369e260ae0f5e.png') center/100% 100% no-repeat;overflow:hidden}
+.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logans-enterance.webp') center/100% 100% no-repeat;overflow:hidden}
 /* Overlay precisely on the artwork's existing illuminated marquee */
-.marquee{position:absolute;left:24.2%;top:24.4%;width:51.8%;height:9.2%;overflow:hidden;background:linear-gradient(#090d17,#080b12);border-top:2px solid #d89524;border-bottom:2px solid #d89524;display:flex;align-items:center;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
-.suggestions{z-index:4;position:absolute;left:47.3%;top:64.5%;width:5.5%;height:12.5%;border:0;background:transparent;cursor:pointer;border-radius:8px}
+.marquee{position:absolute;left:24.2%;top:12.4%;width:51.8%;height:5.2%;overflow:hidden;background:linear-gradient(#090d17,#080b12);border-top:2px solid #d89524;border-bottom:2px solid #d89524;display:flex;align-items:center;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
+.suggestions{z-index:4;position:absolute;left:35.3%;top:64.5%;width:5.5%;height:12.5%;border:0;background:transparent;cursor:pointer;border-radius:8px}
 .suggestions:focus-visible{outline:3px solid #fff08a;outline-offset:3px}
 .suggestions:hover{box-shadow:0 0 15px 4px #ffe08388}
 .dialog-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
@@ -30,8 +30,16 @@
 /* QUOTE CHALLENGE SCROLLING BANNER */
 .qc-banner{width:100%;overflow:hidden;background:transparent;border:2px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
 .qc-banner-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:qc-scroll 22s linear infinite}
+ 
+/* Logans run video */
 @keyframes qc-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.qc-banner-text{animation:none;padding-left:0;white-space:normal;text-align:center}}
+    <video width="640" height="360" controls poster="thumbnail.jpg">
+  <source src="video.mp4" type="logans-run+HD.mp4">
+  <source src="video.webm" type="video/webm">
+  Your browser does not support the video tag.
+</video>
+
 /* Gallery Wall */
 body{padding:0;font-family:system-ui,Arial,sans-serif}
 .gallery-area{padding:40px 20px;color:inherit;font-family:Georgia,serif;background-color:#880808;background-image:linear-gradient(335deg,#110d0b 23px,transparent 23px),linear-gradient(155deg,#1d1815 23px,transparent 23px),linear-gradient(335deg,#110d0b 23px,transparent 23px),linear-gradient(155deg,#1d1815 23px,transparent 23px),linear-gradient(90deg,#0d0a08 10px,transparent 10px),linear-gradient(#0d0a08 10px,transparent 10px);background-size:58px 58px,58px 58px,58px 58px,58px 58px,29px 29px,29px 29px;background-position:0 2px,4px 35px,29px 31px,34px 6px,0 0;box-shadow:inset 0 0 200px rgba(0,0,0,.85)}
@@ -133,7 +141,7 @@ body{overflow-wrap:break-word}
 </head>
 <body>
 <main class="theater" aria-label="Quote Challenge theater entrance">
-  <div class="marquee" aria-label="Animated Quote Challenge welcome messages"><div class="wave-message" id="waveMessage">WELCOME TO QUOTE CHALLENGE7.5</div><div class="wave" id="wave" aria-hidden="true"></div></div>
+  <div class="marquee" aria-label="Animated Quote Challenge welcome messages"><div class="wave-message" id="waveMessage">WELCOME TO QUOTE CHALLENGE 8.0</div><div class="wave" id="wave" aria-hidden="true"></div></div>
   <a class="door-link door-one" href="one-player.html" aria-label="Enter one-player game" title="ADMIT ONE"></a>
 <a class="door-link door-two" href="two-player.html" aria-label="Enter two-player game" title="ADMIT TWO"></a>
   <a class="secret-portrait" href="bonus.html" aria-label="Secret bonus room"><img src="secret-portrait.png" alt=""></a>
@@ -163,42 +171,40 @@ body{overflow-wrap:break-word}
     <p class="help">Opens your email app with the subject and message filled in. No message is sent until you send it from your email app.</p>
   </section>
 </div>
-<div class="qc-banner"><div class="qc-banner-text"> 📽️ QUOTE CHALLENGE 7.5 IF YOU WNJOY THE THEATER YOU WILL LOVE THE SEIVE IN!! 🎦 • 📽️ PLEASE LOOK AROUND WHO KNOWA WHAT OTHERS LEAVE BEHIND• WE ARE WORKING TO BRING YOU EXCITING NEW ADVENTURES! 🎦 </div></div>
+<div class="qc-banner"><div class="qc-banner-text"> 📽️ QUOTE CHALLENGE 8.0WE ARE READY TO SET NEW RECORDS! 🎦 • 📽️ PLEASE EXCUSE THE MESS AS WE ARE UPGRADING!• ALWAYS WORKING HARD TO BRING YOU EXCITING NEW ADVENTURES! 🎦 </div></div>
 <div class="coming-attractions">
-<h1> <a class="coming-link" href="next/next.html">GET YOUR TICKET NOW TO JOIN THE SHOW! THE ADVENTURE BEGINS IN A THEATER NEAR YOU! 12-1-2026</a></h1>
+<h1> <a class="coming-link" href="next/next.html">GET YOUR TICKET NOW TO JOIN THE SHOW! THE ADVENTURE BEGINS IN A THEATER NEAR YOU!!
+live now until 12-19-26</a></h1>
 </div>
-    <video width="100%" style="max-width: 800px;" controls poster="j"IMG_20261020_021027.png" <type="video/mp4"><source src="Star trek spoof.mp4" type="video/webm">
-  Y
-    1
-    </video>
-    
+
 <section class="gallery-area">
 <main class="wall-gallery" aria-label="Framed picture gallery">
     One of these days you'll be escaping from me!
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1"><img src="ElvisDead_EscapeNY_gic_web_3_1080x.jpg" alt="Gallery picture 1" loading="lazy"><span class="missing-label"></span></div>
-    <h3><a class="link"href="https://github.com/users/Jtack6769/achievements/quickdraw">Launch Achievements</a></h3>
-    One more time i will watch 5q
+    <h3><a class="link" 
+            href="https://github.com/users/Jtack6769/achievements/quickdraw">Launch Achievements</a></h3>
+    Just so you all know it's a lot of fun describing posters to the AI to get these fantastic posters!
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2"><img src="CL85106.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing-label"></span></div>
-    Now 
+    Now i really like this Pic, he is a sad character really.
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3"><img src="IMG_20260909_203401795_HDR.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing-label"></span></div>
     Harry my man, wasn't he a character.
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 4"><img src="harry-mudd.png" alt="Gallery picture 4" loading="lazy"><span class="missing-label"></span></div>
     The Captain that started it all simply (Kirk)
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 5"><img src="IMG_20260913_064817432~2.jpg" alt="Gallery picture 5" loading="lazy"><span class="missing-label"></span></div>
-        TAKE A COPY HOME WITH YOU✌️
-  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6"><img src="qc button 1.png" alt="Gallery picture 6" loading="lazy"><span class="missing-label"></span></div>
+    But this guy! you know!✌️
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6"><img src="secret-portrait.png" alt="Gallery picture 6" loading="lazy"><span class="missing-label"></span></div>
 </main>
 </section>
 <dialog class="viewer" aria-label="Enlarged gallery picture">
-  <button class="close" type="button" aria-label="Close enlarged picture">PUT ME 🫤 DOWN ×</button>
+  <button class="close" type="button" aria-label="Close enlarged picture">Beam me up ×</button>
   <img alt="Enlarged gallery picture">
 </dialog>
 <script>
 // EDIT THESE THREE TEXT VALUES to change the top marquee messages.
 const slides=[
   {text:"WELCOME TO QUOTE CHALLENGE 7.5 IT'S A NEW DAY!",direction:'right',hold:3000},
-  {text:'THE QUOTES ARE IN!! SO CLICK PLAY AND ENJOY THE REST OF THE DAY.QC WISHES EVERYONE A HAPPY HOLIDAY SEASON',direction:'left',hold:2500},
-  {text:'WE ARE LOOKING FOR BETTER WAYS TO HELP YOU TUNE UP YOUR MIND AND ENJOY THE TRIP DOWN MEMORY LANE!',direction:'right',hold:4000}
+  {text:'THE QUOTES ARE OVERFLOWING AND WE WISH YOU A HAPPY HOLIDAY SEASON',direction:'left',hold:2500},
+  {text:'QC IS ALWAYS DREAMING UP FUN FOR YOU SO TUNE UP YOUR MIND AND ENJOY THE TRIP DOWN MEMORY LANE!',direction:'right',hold:4000}
 ];
 const waveMessage=document.getElementById('waveMessage');
 const wave=document.getElementById('wave');
@@ -217,6 +223,7 @@ async function start(){
     waveMessage.classList.remove('hide');
     await sleep(1150);
     await sleep(slide.hold);
+        await sleep(slide.hold);
     index=(index+1)%slides.length;
   }
 }
@@ -233,69 +240,4 @@ function chooseType(type){
   document.getElementById('typeComplaint').setAttribute('aria-pressed',String(type==='Complaint'));
 }
 document.getElementById('typeComplaint').addEventListener('click',()=>chooseType('Complaint'));
-typeBug.addEventListener('click',()=>chooseType('Bug Report'));
-typeSuggestion.addEventListener('click',()=>chooseType('Suggestions'));
-function openSuggestions(){backdrop.classList.add('open');document.getElementById('message').focus();}
-function closeSuggestions(){backdrop.classList.remove('open');}
-openBtn.addEventListener('click',openSuggestions);
-document.getElementById('suggestionsLink').addEventListener('click',openSuggestions);
-document.getElementById('closeSuggestions').addEventListener('click',closeSuggestions);
-backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeSuggestions();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSuggestions();});
-document.getElementById('suggestionForm').addEventListener('submit',event=>{
- event.preventDefault();
- const subject=document.getElementById('subject').value;
- const message=document.getElementById('message').value;
- window.location.href='mailto:qcchallenger67@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
-});
-const viewer=document.querySelector('dialog.viewer');
-const enlarged=viewer.querySelector('img');
-function enlarge(frame){
- const picture=frame.querySelector('img');
- enlarged.src=picture.currentSrc||picture.src;
- enlarged.alt=picture.alt;
- if(!viewer.open)viewer.showModal();
-}
-document.querySelectorAll('.hanging-frame').forEach(frame=>{
- frame.addEventListener('click',()=>enlarge(frame));
- frame.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();enlarge(frame);}});
-});
-viewer.querySelector('.close').addEventListener('click',()=>viewer.close());
-viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close();});
-</script>
-<button class="portrait-entry" id="portraitEntry" type="button" aria-label="Choose Lunatic Fringe or complaint form">
-<span>YOU DON'T KNOW WHAT YOU THINK YOU KNOW! "BUT I DO"</span>
-</button>
-<dialog class="entrance-menu" id="entranceMenu" aria-labelledby="entranceTitle">
-<h2 id="entranceTitle">CHECK HERE</h2>
-<div class="entrance-options">
-<a href="lunatic_fringe.html">CLICK HERE</a>
-<button type="button" id="complaintEntry">COMPLAIN HERE🙉m</button>
-<button type="button" id="closeEntrance">Close</button>
-</div></dialog>
-<script>
-const entranceMenu=document.getElementById('entranceMenu');
-document.getElementById('portraitEntry').addEventListener('click',()=>entranceMenu.showModal());
-document.getElementById('closeEntrance').addEventListener('click',()=>entranceMenu.close());
-document.getElementById('complaintEntry').addEventListener('click',()=>{entranceMenu.close();chooseType('Complaint');openSuggestions();});
-entranceMenu.addEventListener('click',event=>{if(event.target===entranceMenu)entranceMenu.close();});
-</script>
-</body>
-</html>
-</div>
-</dialog>
-<script>
-const portraitEntry=document.getElementById('portraitEntry');
-const entranceMenu=document.getElementById('entranceMenu');
-portraitEntry.addEventListener('click',()=>entranceMenu.showModal());
-document.getElementById('closeEntrance').addEventListener('click',()=>entranceMenu.close());
-entranceMenu.addEventListener('click',e=>{if(e.target===entranceMenu){const r=entranceMenu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)entranceMenu.close()}});
-entranceMenu.addEventListener('close',()=>{if(!backdrop.classList.contains('open'))portraitEntry.focus()});
-document.getElementById('openComplaint').addEventListener('click',()=>{
- entranceMenu.close();formOpener=portraitEntry;chooseType('Complaint');
- document.getElementById('dialogTitle').textContent='Quote Challenge Complaint Form';
- backdrop.classList.add('open');document.getElementById('message').focus();
-});
-</script>
-</body>
-</html>
+typeBug
