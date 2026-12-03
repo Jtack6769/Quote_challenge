@@ -9,8 +9,8 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#03050b;color:#fff;font-family:system-ui,Arial,sans-serif}
 .theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logan2story~3.jpg') center/100% 100% no-repeat;overflow:hidden}
 /* Overlay precisely on the artwork's existing illuminated marquee */
-.marquee{position:absolute;left:33.2%;top:9.0%;width:32.8%;height:9.5%;overflow:hidden;background:linear-gradient(#090d17,#080b12);border-top:2px solid #d89524;border-bottom:2px solid #d89524;display:flex;align-items:center;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
-.suggestions{z-index:4;position:absolute;left:47.3%;top:47.3%;width:5.5%;height:33.5%;border:0;background:transparent;cursor:pointer;border-radius:8px}
+.marquee{position:absolute;left:33.2%;top:7.0%;width:32.8%;height:6.5%;overflow:hidden;background:linear-gradient(#090d17,#080b12);border-top:2px solid #d89524;border-bottom:2px solid #d89524;display:flex;align-items:center;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
+.suggestions{z-index:4;position:absolute;left:47.3%;top:50.3%;width:5.5%;height:40.5%;border:0;background:transparent;cursor:pointer;border-radius:8px}
 .suggestions:focus-visible{outline:3px solid #fff08a;outline-offset:3px}
 .suggestions:hover{box-shadow:0 0 15px 4px #ffe08388}
 .dialog-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
@@ -24,11 +24,11 @@
 .message-types button[aria-pressed="true"]{background:#e4b45b;color:#17100b;border-color:#ffdf84}
 .buttons{justify-content:flex-end;margin-top:16px}.buttons .send{background:#e4b45b;color:#17100b}
 .message-types button:focus-visible,.buttons button:focus-visible{outline:3px solid #fff08a;outline-offset:2px}
-.help{font-size:8px;color:#d9d9d9;margin-top:8px}
+.help{font-size:14px;color:#d9d9d9;margin-top:15px}
 @media(max-width:600px){.marquee-track{font-size:clamp(10px,4.1vw,18px)}.marquee{border-width:1px}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:18.5s}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:12.5s}}
 /* QUOTE CHALLENGE SCROLLING BANNER */
-.qc-banner{width:100%;overflow:hidden;background:transparent;border:2px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 8px Arial,sans-serif}
+.qc-banner{width:100%;overflow:hidden;background:transparent;border:5px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
 .qc-banner-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:qc-scroll 29s linear infinite}
 @keyframes qc-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.qc-banner-text{animation:none;padding-left:0;white-space:normal;text-align:center}}
@@ -88,7 +88,7 @@ dialog.viewer{border:0!important;border-radius:0!important;box-shadow:none!impor
 /* QUOTE CHALLENGE - GALLERY WALLPAPER */
 .gallery-area {
     background-color: #080c18;
-    background-image: url('gemini_remix_20261022_233524.jpg');
+    background-image: url('il_510x638.6694095048_64t1.jpg');
     background-position: top left;
     background-size: 400px auto;
     background-repeat: repeat;
@@ -113,7 +113,7 @@ dialog.viewer{border:0!important;border-radius:0!important;box-shadow:none!impor
 .coming-attractions{font-family:'Brush Script MT',cursive;text-align:center}
 .float-left{float:left;margin:0 15px 15px 0}
 /* One portrait entrance, sized to fit phones and desktops. */
-.portrait-entry{display:block;position:relative;width:min(420px,calc(100% - 32px));margin:28px auto 40px;padding:0;border:2px solid #cda455;border-radius:12px;overflow:hidden;background:#101b30;color:#fff;cursor:pointer;font:700 18px/1.4 system-ui,sans-serif}
+.portrait-entry{display:block;position:relative;width:min(420px,calc(100% - 32px));margin:28px auto 40px;padding:0;border:4px solid #cda455;border-radius:12px;overflow:hidden;background:#101b30;color:#fff;cursor:pointer;font:700 18px/1.4 system-ui,sans-serif}
 .portrait-entry img{display:block;width:100%;height:auto}
 .portrait-entry span{display:block;position:absolute;bottom:0;left:0;right:0;padding:14px;background:rgba(5,10,22,.88);font-size:clamp(14px,4vw,18px)}
 .portrait-entry:focus-visible{outline:3px solid #fff08a;outline-offset:4px}
@@ -136,7 +136,7 @@ body{overflow-wrap:break-word}
   <div class="marquee" aria-label="Animated Quote Challenge welcome messages"><div class="wave-message" id="waveMessage">WELCOME TO QUOTE CHALLENGE 8.0</div><div class="wave" id="wave" aria-hidden="true"></div></div>
   <a class="door-link door-one" href="one-player.html" aria-label="Enter one-player game" title="ADMIT ONE"></a>
 <a class="door-link door-two" href="two-player.html" aria-label="Enter two-player game" title="ADMIT TWO"></a>
-  <a class="secret-portrait" href="bonus.html" aria-label="Secret bonus room"><img src="secret-portrait.png" alt=""></a>
+  <a class="secret-portrait" href="bonus.html" aria-label="Secret bonus room"><img src="qc button 1.png" alt=""></a>
   <button class="freddy" type="button" aria-label="Freddy the dog, hover to see him stand" title="Freddy"><img class="sitting" src="freddy-sitting.png" alt=""><img class="standing" src="freddy-standing.png" alt=""></button>
   <span class="robot-glow" tabindex="0" role="img" aria-label="Robot with glowing eyes on hover"></span>
   <button class="suggestions" id="openSuggestions" aria-label="Open suggestions and bug report form" title="Suggestions and bug reports"></button>
@@ -175,7 +175,7 @@ body{overflow-wrap:break-word}
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1">gemini_remix_20261022_233524.jpg" alt="Gallery picture 1" loading="lazy"><span class="missing-label"></span></div>
     <h3><a class="link" 
             href="https://github.com/users/Jtack6769/achievements/quickdraw">Launch Achievements</a></h3>
-    Just so you all know it's a lot of fun describing posters to the AI to get these fantastic posters!
+   Quote Challenge awaits your arival!
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2"><img src="CL85106.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing-label"></span></div>
     Now i really like this Pic, he is a sad character really.
   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3"><img src="IMG_20260909_203401795_HDR.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing-label"></span></div>
