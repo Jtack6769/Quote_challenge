@@ -7,16 +7,16 @@
 <title>Quote Challenge | Theater 8.0</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#03050b;color:#fff;font-family:system-ui,Arial,sans-serif}
-.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logan2story~3.jpg') center/100% 100% no-repeat;overflow:hidden}
+.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logan2story~3.jpg') center/98% 98% no-repeat;overflow:hidden}
 /* Overlay precisely on the artwork's existing illuminated marquee */
-.marquee{position:absolute;left:36.2%;top:9.4%;width:36.8%;height:5.2%;overflow:hidden;background:linear-gradient(#090d17,#080b12);border-top:2px solid #d89524;border-bottom:2px solid #d89524;display:flex;align-items:center;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
+.marquee{position:absolute;left:33.2%;top:8.4%;width:332.8%;height:4.85%;overflow:hidden;background:linear-gradient(#090d17,#080b12);border-top:2px solid #d89524;border-bottom:2px solid #d89524;display:flex;align-items:center;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
 .suggestions{z-index:4;position:absolute;left:47.3%;top:64.5%;width:5.5%;height:12.5%;border:0;background:transparent;cursor:pointer;border-radius:8px}
 .suggestions:focus-visible{outline:3px solid #fff08a;outline-offset:3px}
 .suggestions:hover{box-shadow:0 0 15px 4px #ffe08388}
 .dialog-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .dialog-backdrop.open{display:flex}
 .dialog{width:min(440px,100%);padding:24px;border:2px solid #d6a54e;border-radius:12px;background:#101b30;box-shadow:0 0 30px #e6a73a55}
-.dialog h2{margin:0 0 16px;color:#ffdf84}.dialog label{display:block;margin:12px 0 5px}.dialog textarea{width:100%;padding:10px;background:#f8f4eb;color:#151515;border-radius:5px;border:0;font:inherit}.dialog textarea{min-height:120px;resize:vertical}
+.dialog h2{margin:0 0 16px;color:#ffdf84}.dialog label{display:block;margin:12px 0 5px}.dialog textarea{width:100%;padding:10px;background:#f8f4eb;color:#151515;border-radius:5px;border:0;font:inherit}.dialog textarea{min-height:90px;resize:vertical}
 
 /* Four clearly separated message controls */
 .message-types,.buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
@@ -25,10 +25,10 @@
 .buttons{justify-content:flex-end;margin-top:16px}.buttons .send{background:#e4b45b;color:#17100b}
 .message-types button:focus-visible,.buttons button:focus-visible{outline:3px solid #fff08a;outline-offset:2px}
 .help{font-size:12px;color:#d9d9d9;margin-top:12px}
-@media(max-width:600px){.marquee-track{font-size:clamp(7px,2.1vw,13px)}.marquee{border-width:1px}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:22.5s}}
+@media(max-width:600px){.marquee-track{font-size:clamp(5px,2.1vw,9px)}.marquee{border-width:1px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:18.5s}}
 /* QUOTE CHALLENGE SCROLLING BANNER */
-.qc-banner{width:100%;overflow:hidden;background:transparent;border:2px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
+.qc-banner{width:100%;overflow:hidden;background:transparent;border:2px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 15px Arial,sans-serif}
 .qc-banner-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:qc-scroll 22s linear infinite}
 @keyframes qc-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.qc-banner-text{animation:none;padding-left:0;white-space:normal;text-align:center}}
