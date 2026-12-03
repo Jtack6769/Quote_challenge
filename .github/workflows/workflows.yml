@@ -8,7 +8,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - run: |setup-go.yml
+      - run: |
           gh issue --repo ${{ github.repository }} Quote_challenge/
             create --title "Issue title" --body "Issue body"
         env:
