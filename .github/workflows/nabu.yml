@@ -1,0 +1,22 @@
+runner "linux", "ubuntu-latest"
+- name: Naabu Action
+  # You may pin to the exact commit or the version.
+  # uses: projectdiscovery/naabu-action@9826f5cb827b38af9864b0ab15bdaeb6e88002f5
+  uses: projectdiscovery/naabu-action@v1.0.1
+  with:
+    # Host to perform port scan
+    host: # default is 
+    # List of hosts to perform port scan
+    list: # optional, default is 
+    # Ports to scan for (default - Top 100)
+    ports: # optional, default is 
+    # File to save output result
+    output: # optional, default is naabu.log
+    # Format to save of output file
+    json: # optional
+    # Rate of port scan probes
+    rate: # optional, default is 1000
+    # Perform passive port enumeration
+    passive: # optional
+    # Additional naabu CLI flags to use
+    flags: # optional
