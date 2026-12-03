@@ -5,264 +5,141 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quote Challenge 6.5 | Star Trek Edition</title>
 <style>
-* { box-sizing: border-box; }
-body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% 0%,#18371c,#070a0a 75%); color:#fff; font-family:Georgia,serif; }
-.wrap { width:min(1000px,calc(100% - 24px)); margin:28px auto 34px; }
-.label { text-align:center; color:#b9ff70; letter-spacing:.19em; font:700 clamp(12px,2vw,19px) system-ui; margin-bottom:18px; text-shadow:0 0 10px #8aff2c,0 0 24px #55ff30; }
-.stage { position:relative; height:clamp(250px,43vw,430px); overflow:hidden; border:10px ridge #c9b25b; border-radius:10px; background:#030a08; box-shadow:0 0 0 3px #eaff9b,0 0 25px #a7ff00,0 0 70px #39ff14,inset 0 0 55px #000; isolation:isolate; }
-.stage::before { content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border:12px dotted #e6ff8c; filter:drop-shadow(0 0 7px #aaff00); }
-.stage::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:repeating-linear-gradient(0deg,transparent 0 5px,#a5ff1310 6px 7px); }
-.track { display:flex; width:300%; height:100%; transform:translateX(-33.333333%); animation:trek-panels 21s ease-in-out infinite; }
-.panel { flex:0 0 33.333333%; width:33.333333%; height:100%; display:grid; place-items:center; overflow:hidden; position:relative; }
-.title { background:radial-gradient(ellipse,#154d20 0%,#071b17 65%,#010604 100%); text-align:center; padding:25px; }
-.title::before { content:""; position:absolute; inset:-35%; background:conic-gradient(from 30deg,transparent,#79ff2a33,transparent,#c9ff2733,transparent); animation:energy 8s linear infinite; }
-.title-content { position:relative; z-index:1; }
-.title h1 { margin:0; font-size:clamp(40px,9vw,110px); line-height:.95; letter-spacing:.025em; color:#e6ff92; -webkit-text-stroke:1px #edff8b; text-shadow:0 0 8px #c7ff1c,0 0 22px #5fff0a,0 0 52px #2fff17,0 4px 3px #001c08; animation:title-pulse 2.2s ease-in-out infinite alternate; }
-.title .edition { display:block; margin-top:15px; color:#f4ffbf; font:700 clamp(13px,2.5vw,27px) system-ui; letter-spacing:.25em; text-shadow:0 0 10px #aaff22,0 0 22px #6bff16; }
-.title .subtitle { display:block; margin-top:10px; color:#d4ffe2; font:clamp(11px,1.7vw,18px) system-ui; letter-spacing:.18em; }
-.picture { background:radial-gradient(ellipse,#113a2a,#030908); }
-.picture img { width:100%; height:100%; display:block; object-fit:contain; }
-.picture .placeholder { position:absolute; inset:0; display:grid; place-items:center; padding:25px; text-align:center; color:#c8ff8c; font:700 clamp(18px,3vw,32px) system-ui; letter-spacing:.12em; text-shadow:0 0 15px #4dff16; }
-.picture img:not([src]), .picture img[src=""] { display:none; }
-.picture img[src]:not([src=""]) + .placeholder { display:none; }
-.enhanced-credit { margin-top:10px; text-align:right; padding-right:12px; color:#c9f9a4; font-family:"Brush Script MT","Segoe Script",cursive; font-size:clamp(15px,2vw,22px); font-style:italic; text-shadow:0 0 8px #61ff20; opacity:.85; }
-@keyframes trek-panels {
-  0%,28.571% { transform:translateX(-33.333333%); } /* title: 6 seconds */
-  33.333%,61.904% { transform:translateX(-66.666667%); } /* picture 1: 6 seconds */
-  66.666%,95.238% { transform:translateX(0); } /* picture 2: 6 seconds */
-  100% { transform:translateX(-33.333333%); }
-}
-@keyframes energy { to { transform:rotate(360deg); } }
-@keyframes title-pulse { to { filter:brightness(1.35); text-shadow:0 0 15px #f2ff6a,0 0 34px #91ff00,0 0 75px #28ff16; } }
-@media(prefers-reduced-motion:reduce) { .track,.title::before,.title h1 { animation:none; } }
+:root{color-scheme:dark;--green:#b9ff70;--gold:#c9b25b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#18371c,#070a0a 75%);color:#fff;font-family:Georgia,serif}
+.wrap{width:min(1000px,calc(100% - 24px));margin:28px auto 34px}
+.label{text-align:center;color:var(--green);letter-spacing:.19em;font:700 clamp(12px,2vw,19px) system-ui;margin-bottom:18px;text-shadow:0 0 10px #8aff2c,0 0 24px #55ff30}
+.stage{position:relative;height:clamp(250px,43vw,430px);overflow:hidden;border:10px ridge var(--gold);border-radius:10px;background:#030a08;box-shadow:0 0 0 3px #eaff9b,0 0 25px #a7ff00,0 0 70px #52ff0033}
+.stage::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:12px dotted #e6ff8c;filter:drop-shadow(0 0 7px #aaff00)}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#a5ff1310 6px 7px)}
+.track{display:flex;width:300%;height:100%;transform:translateX(-33.333333%);animation:trek-panels 21s ease-in-out infinite}
+.panel{position:relative;display:grid;flex:0 0 33.333333%;width:33.333333%;height:100%;place-items:center;overflow:hidden}
+.title{padding:25px;background:radial-gradient(ellipse,#154d20 0%,#071b17 65%,#010604 100%);text-align:center}
+.title::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 30deg,transparent,#79ff2a33,transparent,#c9ff2733,transparent);animation:energy 8s linear infinite}
+.title-content{position:relative;z-index:1}
+.title h1{margin:0;color:#e6ff92;font-size:clamp(40px,9vw,110px);line-height:.95;letter-spacing:.025em;-webkit-text-stroke:1px #edff8b;text-shadow:0 0 8px #c7ff1c,0 0 22px #5fff0a,0 0 52px #37ff18}
+.edition{display:block;margin-top:15px;color:#f4ffbf;font:700 clamp(13px,2.5vw,27px) system-ui;letter-spacing:.25em;text-shadow:0 0 10px #aaff22,0 0 22px #6bff16}
+.subtitle{display:block;margin-top:10px;color:#d4ffe2;font:clamp(11px,1.7vw,18px) system-ui;letter-spacing:.18em}
+.picture{background:radial-gradient(ellipse,#113a2a,#030908)}
+.picture img{display:block;width:100%;height:100%;object-fit:contain}
+.picture .placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:25px;color:#c8ff8c;font:700 clamp(18px,3vw,32px) system-ui;letter-spacing:.12em;text-align:center}
+.picture img:not([src]),.picture img[src=""]{display:none}
+.picture img[src]:not([src=""])+.placeholder{display:none}
+.trek-clock{position:absolute;z-index:8;top:14px;right:14px;min-width:135px;padding:8px 12px;border:1px solid #baff8a88;border-radius:8px;background:rgba(3,12,8,.88);box-shadow:0 0 16px #66ff552e,inset 0 0 12px #79ff2614;text-align:right;font-family:"Courier New",monospace;pointer-events:none}
+.trek-clock time{display:block;color:#dfffad;font-size:clamp(14px,2.2vw,21px);font-weight:700;letter-spacing:.08em;text-shadow:0 0 8px #75ff45}
+.trek-clock span{display:block;margin-top:2px;color:#a9d98e;font-size:clamp(9px,1.2vw,12px);letter-spacing:.12em}
+.trek-banner{overflow:hidden;margin-top:12px;border:1px solid #87ff4b88;border-radius:7px;background:linear-gradient(90deg,#07130c,#16341d,#07130c);box-shadow:0 0 14px #62ff3533}
+.trek-banner-text{display:inline-block;min-width:max-content;padding:9px 0;color:#ddffbe;font:700 clamp(12px,2vw,16px) system-ui;letter-spacing:.12em;white-space:nowrap;animation:trek-scroll 18s linear infinite}
+.poster-area{padding:24px 0 16px}
+.poster-heading{margin:0 0 14px;color:#dfffad;font:700 clamp(14px,2vw,19px) system-ui;letter-spacing:.14em;text-align:center;text-shadow:0 0 8px #75ff45}
+.poster-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(10px,2.3vw,24px)}
+.poster{width:clamp(105px,17vw,160px);margin:0;padding:7px;background:linear-gradient(145deg,#c8aa60,#55431d);border:1px solid #ead88b;box-shadow:0 10px 24px #000b;transform:rotate(var(--tilt));transition:transform .2s ease,filter .2s ease}
+.poster:nth-child(1){--tilt:-2deg}.poster:nth-child(2){--tilt:1.5deg}.poster:nth-child(3){--tilt:-1deg}.poster:nth-child(4){--tilt:2deg}
+.poster:hover{z-index:1;transform:translateY(-5px) rotate(0) scale(1.04);filter:brightness(1.08)}
+.poster img{display:block;width:100%;height:clamp(135px,22vw,215px);object-fit:cover;background:#10150e}
+.poster figcaption{padding:6px 2px 1px;color:#fff4c4;font:700 10px/1.3 system-ui;text-align:center;letter-spacing:.06em}
+.video-corner{display:flex;justify-content:flex-end;margin:12px 0 0}
+.video-card{width:min(220px,48vw);padding:8px;border:1px solid #9dcc78;border-radius:8px;background:#08120c;box-shadow:0 6px 18px #0009}
+.video-card h2{margin:0 0 6px;color:#dfffad;font:700 11px system-ui;letter-spacing:.1em;text-align:right}
+.video-card video{display:block;width:100%;max-height:124px;aspect-ratio:16/9;object-fit:contain;background:#000}
+.credit{margin-top:10px;text-align:right;padding-right:12px;color:#c9f9a4;font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(15px,2vw,22px);font-style:italic;text-shadow:0 0 8px #64ff1e}
+.gallery-area{margin-top:20px;padding:28px 20px 40px;color:#eee;background:linear-gradient(#050907dd,#050907dd),url("fringe-glass.jpg") center/cover no-repeat;box-shadow:inset 0 0 100px #000b}
+.gallery-area h2{margin:0 0 20px;color:#dfffad;font:700 18px system-ui;letter-spacing:.12em;text-align:center}
+.wall-gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px;max-width:1000px;margin:auto}
+.hanging-frame{max-width:100%;padding:8px;background:#111;border:4px ridge #4a3b2c;box-shadow:0 12px 25px #000b;cursor:zoom-in;transition:transform .2s ease}
+.hanging-frame:hover,.hanging-frame:focus-visible{z-index:1;transform:scale(1.04)}
+.hanging-frame:focus-visible{outline:3px solid #f5c76c;outline-offset:4px}
+.hanging-frame img{display:block;width:clamp(120px,24vw,220px);height:180px;object-fit:contain;background:#000}
+.missing-label{display:none;max-width:220px;padding:12px;font:13px/1.4 system-ui;overflow-wrap:anywhere}.hanging-frame.missing{cursor:default}.hanging-frame.missing .missing-label{display:block}.hanging-frame.missing img{display:none}
+dialog.viewer{max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:12px;border:5px ridge #4a3b2c;background:#101010;color:#fff;box-shadow:0 20px 50px #000}
+dialog.viewer::backdrop{background:#000e}.viewer img{display:block;max-width:min(88vw,1100px);max-height:76vh;object-fit:contain}.viewer .close{display:block;margin:0 0 10px auto;padding:7px 12px;background:#292019;border:1px solid #9f8868;color:#fff;font-size:16px;cursor:pointer}
+@keyframes trek-panels{0%,28.571%{transform:translateX(-33.333333%)}33.333%,61.904%{transform:translateX(-66.666667%)}66.666%,95.238%{transform:translateX(0)}100%{transform:translateX(-33.333333%)}}
+@keyframes energy{to{transform:rotate(360deg)}}
+@keyframes trek-scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@media(max-width:600px){.wrap{margin-top:16px}.stage{border-width:7px}.trek-clock{top:8px;right:8px;min-width:112px;padding:6px 8px}.poster-area{padding-top:20px}.poster{width:clamp(105px,40vw,155px)}.poster img{height:clamp(145px,55vw,205px)}.video-card{width:min(190px,55vw)}.gallery-area{padding:24px 12px}}
+@media(prefers-reduced-motion:reduce){.track,.title::before,.trek-banner-text,.poster{animation:none;transition:none}.trek-banner-text{display:block;min-width:0;text-align:center;white-space:normal}.poster:hover{transform:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="label">QUOTE CHALLENGE 6.5 · STAR TREK: THE ORIGINAL SERIES</div>
-  <div class="stage" aria-label="Animated Star Trek Edition marquee">
+  <section class="stage" aria-label="Animated Star Trek Edition marquee">
     <div class="track">
-      <!-- LEFT: picture 2. Change ONLY the filename in src. -->
-      <section class="panel picture"><img src="picture-two.jpg" alt="Second featured Star Trek picture"><div class="placeholder">SECOND FEATURED PICTURE</div></section>
-      <!-- CENTER: title -->
-      <section class="panel title"><div class="title-content"><h1>QUOTE<br>CHALLENGE</h1><span class="edition">STAR TREK EDITION</span><span class="subtitle">THE MOVIE QUOTE GAME</span></div></section>
-      <!-- RIGHT: picture 1. Change ONLY the filename in src. -->
-      <section class="panel picture"><img src="picture-one.jpg" alt="First featured Star Trek picture"><div class="placeholder">FIRST FEATURED PICTURE</div></section>
+      <div class="panel picture"><img src="picture-two.jpg" alt="Second featured Star Trek picture"><div class="placeholder">SECOND FEATURED PICTURE</div></div>
+      <div class="panel title"><div class="title-content"><h1>QUOTE<br>CHALLENGE</h1><span class="edition">STAR TREK EDITION</span><span class="subtitle">THE MOVIE QUOTE GAME</span></div></div>
+      <div class="panel picture"><img src="picture-one.jpg" alt="First featured Star Trek picture"><div class="placeholder">FIRST FEATURED PICTURE</div></div>
     </div>
+    <div class="trek-clock" aria-label="Current local time and date"><time id="trek-live-clock">--:--:--</time><span id="trek-live-date">Loading date...</span></div>
+  </section>
+  <div class="trek-banner" aria-label="Star Trek scrolling message"><div class="trek-banner-text">LIVE LONG AND PROSPER · WELCOME TO QUOTE CHALLENGE 6.5 · STAR TREK EDITION · THE MOVIE QUOTE GAME · </div></div>
+
+  <section class="poster-area" aria-labelledby="logan-posters-heading">
+    <h2 class="poster-heading" id="logan-posters-heading">LOGAN'S RUN · FEATURED POSTERS</h2>
+    <div class="poster-row">
+      <figure class="poster"><img src="logan-poster.png" alt="Logan's Run poster" loading="lazy"><figcaption>LOGAN'S RUN</figcaption></figure>
+      <figure class="poster"><img src="loganrun.jpg" alt="Logan's Run poster artwork" loading="lazy"><figcaption>THE CITY OF TOMORROW</figcaption></figure>
+      <figure class="poster"><img src="logans-rail.jpg" alt="Logan's Run rail poster artwork" loading="lazy"><figcaption>THE LAST ESCAPE</figcaption></figure>
+      <figure class="poster"><img src="logans-run-poster-1280x964.jpg" alt="Logan's Run poster, wide edition" loading="lazy"><figcaption>LOGAN'S RUN · WIDE EDITION</figcaption></figure>
+    </div>
+  </section>
+
+  <aside class="video-corner" aria-label="Small featured video">
+    <div class="video-card">
+      <h2>FEATURED CLIP</h2>
+      <video controls preload="metadata" playsinline aria-label="Coming soon video clip">
+        <source src="coming-soon~3.mp4" type="video/mp4">
+        Your browser cannot play this MP4 video. Try opening the file in a current browser.
+      </video>
+    </div>
+  </aside>
+  <div class="credit">ChatGPT Enhanced</div>
+</main>
+
+<section class="gallery-area" aria-labelledby="gallery-heading">
+  <h2 id="gallery-heading">STAR TREK GALLERY</h2>
+  <div class="wall-gallery">
+    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1"><img src="image_f769ad30.jpg" alt="Star Trek gallery picture 1" loading="lazy"><span class="missing-label"></span></div>
+    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2"><img src="squire-of-gothos.jpg" alt="Star Trek gallery picture 2" loading="lazy"><span class="missing-label"></span></div>
+    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3"><img src="trek-crew.jpg" alt="Star Trek crew" loading="lazy"><span class="missing-label"></span></div>
+    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 4"><img src="uhura.jpg" alt="Uhura" loading="lazy"><span class="missing-label"></span></div>
+    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 5"><img src="harry-mudd.png" alt="Harry Mudd" loading="lazy"><span class="missing-label"></span></div>
   </div>
-  <div class="enhanced-credit">ChatGPT Enhanced</div>
-</main>
-
-<style>
-.gallery-area {
-    margin: 0;
-    padding: 40px 20px;
-    min-height: 100vh;
-    color: #eee;
-    font-family: Georgia, serif;
-    background-color: #1a1512;
-    /* Limited Fringe Alternate Universe: shattered-glass wallpaper */
-    background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.42)), url("fringe-glass.jpg");
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    box-shadow: inset 0 0 200px rgba(0,0,0,.85);
-  }
-  .wall-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .hanging-frame {
-    position: relative;
-    padding: 12px 12px 14px;
-    background: #111;
-    border: 8px ridge #4a3b2c;
-    border-radius: 4px;
-    box-shadow: 0 25px 35px rgba(0,0,0,.9), 0 5px 15px rgba(0,0,0,.7);
-    transform: rotate(var(--angle, 0deg));
-    transition: transform .3s ease;
-    max-width: 100%;
-    cursor: zoom-in;
-  }
-  .hanging-frame:nth-child(odd) { --angle: -1.5deg; }
-  .hanging-frame:nth-child(even) { --angle: 1.8deg; }
-  .hanging-frame:nth-child(3n) { --angle: -.7deg; }
-  .hanging-frame:hover, .hanging-frame:focus-visible {
-    transform: rotate(0) scale(1.03);
-    z-index: 10;
-  }
-  .hanging-frame:focus-visible { outline: 3px solid #f5c76c; outline-offset: 7px; }
-  .hanging-frame img {
-    display: block;
-    width: 260px;
-    max-width: 100%;
-    height: auto;
-    min-height: 180px;
-    object-fit: contain;
-    border: 1px solid #050505;
-    background: #000;
-  }
-  .missing-label { display: none; padding: 15px; max-width: 260px; font: 14px/1.5 system-ui,sans-serif; overflow-wrap: anywhere; }
-  .hanging-frame.missing { cursor: default; }
-  .hanging-frame.missing .missing-label { display: block; }
-  .hanging-frame.missing img { display: none; }
-  dialog.viewer {
-    border: 8px ridge #4a3b2c;
-    border-radius: 5px;
-    background: #101010;
-    color: white;
-    padding: 15px;
-    width: max-content;
-    max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 24px);
-    box-shadow: 0 20px 50px #000;
-  }
-  dialog.viewer::backdrop { background: rgba(0,0,0,.9); }
-  .viewer img { display: block; max-width: min(88vw, 1100px); max-height: 76vh; object-fit: contain; }
-  .viewer .close {
-    display: block;
-    margin: 0 0 12px auto;
-    padding: 7px 12px;
-    background: #292019;
-    border: 1px solid #9f8868;
-    color: #fff;
-    font-size: 17px;
-    cursor: pointer;
-  }
-  @media (max-width: 600px) {
-    .gallery-area { padding: 28px 16px; }
-    .wall-gallery { gap: 28px; }
-    .hanging-frame img { width: min(260px, 72vw); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hanging-frame { transition: none; }
-  }
-</style>
-
-<section class="gallery-area">
-<main class="wall-gallery" aria-label="Framed picture gallery">
-  <!-- Keep these seven JPG files beside this HTML file, with matching lowercase names. -->
-  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1"><img src="image_f769ad30.jpg" alt="Gallery picture 1" loading="lazy"><span class="missing-label"></span></div>
-  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2"><img src="squire-of-gothos.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing-label"></span></div>
-  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3"><img src="trek-crew.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing-label"></span></div><div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 5"><img src="anniversary.png" alt="Gallery picture 5" loading="lazy"><span class="missing-label"></span></div>
-  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6"><img src="uhura.jpg" alt="Gallery picture 6" loading="lazy"><span class="missing-label"></span></div>
-   <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 7"><img src="harry-mudd.png" alt="Gallery picture 7" loading="lazy"><span class="missing-label"></span></div>
-</main>
-<dialog class="viewer" aria-label="Enlarged gallery picture">
-  <button class="close" type="button" aria-label="Close enlarged picture">Close ×</button>
-  <img alt="Enlarged gallery picture">
-</dialog>
-<script>
-  const viewer = document.querySelector('.viewer');
-  const enlargedImage = viewer.querySelector('img');
-  const closeButton = viewer.querySelector('.close');
-  let lastFrame = null;
-  document.querySelectorAll('.hanging-frame').forEach(frame => {
-    const photo = frame.querySelector('img');
-    const showMissing = () => {
-      frame.classList.add('missing');
-      frame.querySelector('.missing-label').textContent = 'Picture not found: ' + photo.getAttribute('src');
-      frame.removeAttribute('role');
-      frame.removeAttribute('tabindex');
-      frame.removeAttribute('aria-label');
-    };
-    photo.addEventListener('error', showMissing);
-    if (photo.complete && photo.naturalWidth === 0) showMissing();
-    const open = () => { 
-      if (frame.classList.contains('missing')) return;
-      lastFrame = frame;
-      enlargedImage.src = photo.src;
-      enlargedImage.alt = photo.alt;
-      viewer.showModal();
-      closeButton.focus();
-    };
-    frame.addEventListener('click', open);
-    frame.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-  });
-  closeButton.addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
-  viewer.addEventListener('close', () => { enlargedImage.removeAttribute('src'); if (lastFrame) lastFrame.focus(); });
-</script>
 </section>
- 
- <style>
-  <style>
-    .image-container {
-        display: inline-block;
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none; /* For Safari */
-        transition: transform 0.05s ease-out; 
-    }
-
-    /* This forces the browser to make the light/square background transparent */
-    .image-container img {
-    display: block;
-    border-radius: 50%;
-    mix-blend-mode: normal;
-    }
-
-    /* The push-down animation */
-    .flipped {
-        transform: scale(0.95) translate(-4px, 4px) rotate(-4deg);
-    }
-</style>
-<style>
-    .image-container {
-        display: inline-block;
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none; /* For Safari */
-        transition: transform 0.05s ease-out; 
-    }
-    /* This cleanly cuts the image into a perfect circle, cutting off the square edges */
-    .image-container img {
-        display: block;
-        border-radius: 75%;
-     mix-blend-mode: normal;
-    }
-
-    /* The push-down animation */
-    .flipped {
-        transform: scale(0.95) translate(-4px, 4px) rotate(-4deg);
-    }
-</style>
-
-<!-- Your hidden easter egg vintage switch -->
-<div class="image-container" id="flipImageContainer">
-    <!-- Replace 'your-image.png' with your actual switch filename -->
-    <img id="myImage" src="image_486ebf86.jpg" alt="" width="70">
-</div>
+<dialog class="viewer" aria-label="Enlarged gallery picture"><button class="close" type="button" aria-label="Close enlarged picture">Close ×</button><img alt="Enlarged gallery picture"></dialog>
 
 <script>
-    let clickCount = 0;
-    const imageContainer = document.getElementById('flipImageContainer');
+function updateTrekClock(){
+  const now=new Date();
+  document.getElementById('trek-live-clock').textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  document.getElementById('trek-live-date').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}).toUpperCase();
+}
+updateTrekClock();
+window.setInterval(updateTrekClock,1000);
 
-    imageContainer.addEventListener('mousedown', () => {
-        imageContainer.classList.add('flipped');
-    });
-
-    imageContainer.addEventListener('mouseup', () => {
-        imageContainer.classList.remove('flipped');
-        
-        clickCount++;
-
-        if (clickCount === 3) {
-            // Opens in the same tab smoothly
-            window.location.href = 'https://github.com/Jtack6769/Quote_challenge/); 
-            clickCount = 0; 
-        }
-    });
-
-    imageContainer.addEventListener('mouseleave', () => {
-        imageContainer.classList.remove('flipped'); }); </script>
-           </section>
-           </body>
-           </html>
+const viewer=document.querySelector('.viewer');
+const enlargedImage=viewer.querySelector('img');
+const closeButton=viewer.querySelector('.close');
+let lastFrame=null;
+document.querySelectorAll('.hanging-frame').forEach(frame=>{
+  const photo=frame.querySelector('img');
+  const showMissing=()=>{
+    frame.classList.add('missing');
+    frame.querySelector('.missing-label').textContent='Picture not found: '+photo.getAttribute('src');
+    frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('aria-label');
+  };
+  photo.addEventListener('error',showMissing);
+  if(photo.complete&&photo.naturalWidth===0)showMissing();
+  const open=()=>{
+    if(frame.classList.contains('missing'))return;
+    lastFrame=frame;enlargedImage.src=photo.src;enlargedImage.alt=photo.alt;viewer.showModal();closeButton.focus();
+  };
+  frame.addEventListener('click',open);
+  frame.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}});
+});
+closeButton.addEventListener('click',()=>viewer.close());
+viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>{enlargedImage.removeAttribute('src');if(lastFrame)lastFrame.focus()});
+</script>
+</body>
+</html>
