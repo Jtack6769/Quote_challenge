@@ -108,3 +108,141 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 8.0 — Welcome to Quote</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for crisp digital clock numerals -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brandYellow: '#FACC15', // Crisp bright yellow
+                        brandGold: '#EAB308',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translate3d(0%, 0, 0)' },
+                            '100%': { transform: 'translate3d(-50%, 0, 0)' },
+                        }
+                    },
+                    animation: {
+                        // Slow, ultra-smooth 32s loop
+                        marquee: 'marquee 32s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-brandYellow h-screen w-screen overflow-hidden flex flex-col justify-between select-none antialiased relative">
+
+    <!-- Upper Right Live Digital Clock (Clean, Compact Size) -->
+    <header class="w-full flex justify-end items-center p-4 sm:p-6 z-20">
+        <div id="clock-container" class="flex flex-col items-end rounded-lg px-3 py-1.5 bg-neutral-950/80 border border-yellow-500/20 shadow-[0_0_15px_rgba(250,204,21,0.06)]">
+            <time id="live-clock" class="font-mono text-base sm:text-lg font-bold tracking-wider text-brandYellow drop-shadow-[0_0_8px_rgba(250,204,21,0.3)]">
+                00:00:00 AM
+            </time>
+            <span id="live-date" class="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-widest text-yellow-500/75 mt-0.5">
+                Loading Date...
+            </span>
+        </div>
+    </header>
+
+    <!-- Prominent Center Seamless Marquee (Scaled to ~2rem - 3rem / 32px - 48px) -->
+    <main class="flex-1 flex items-center w-full overflow-hidden relative my-auto">
+        <!-- Subtle top and bottom hairline dividers for clean framing -->
+        <div class="w-full py-5 sm:py-7 border-y border-yellow-500/15 bg-neutral-950/30 flex items-center overflow-hidden">
+            
+            <!-- Marquee Track: Contains two identical sets of items so translate3d(-50%) loops seamlessly -->
+            <div class="flex w-max animate-marquee will-change-transform items-center">
+                
+                <!-- Track Half 1 -->
+                <div class="flex items-center shrink-0">
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-brandYellow whitespace-nowrap px-6 sm:px-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.2)]">
+                        Challenge 8.0 Welcome to Quote
+                    </span>
+                    <span class="text-xl sm:text-2xl text-yellow-500/60 px-3 sm:px-5" aria-hidden="true">&bull;</span>
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-brandYellow whitespace-nowrap px-6 sm:px-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.2)]">
+                        Challenge 8.0 Welcome to Quote
+                    </span>
+                    <span class="text-xl sm:text-2xl text-yellow-500/60 px-3 sm:px-5" aria-hidden="true">&bull;</span>
+                </div>
+
+                <!-- Track Half 2 (Exact Duplicate for Seamless Infinite Loop) -->
+                <div class="flex items-center shrink-0" aria-hidden="true">
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-brandYellow whitespace-nowrap px-6 sm:px-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.2)]">
+                        Challenge 8.0 Welcome to Quote
+                    </span>
+                    <span class="text-xl sm:text-2xl text-yellow-500/60 px-3 sm:px-5">&bull;</span>
+                    <span class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-brandYellow whitespace-nowrap px-6 sm:px-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.2)]">
+                        Challenge 8.0 Welcome to Quote
+                    </span>
+                    <span class="text-xl sm:text-2xl text-yellow-500/60 px-3 sm:px-5">&bull;</span>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Spacer to keep marquee visually balanced in the vertical center -->
+    <footer class="h-12 sm:h-16 w-full pointer-events-none"></footer>
+
+    <script>
+        /**
+         * Updates the upper-right digital clock and date every second.
+         * Uses local system time formatted cleanly with 12-hour AM/PM notation.
+         */
+        function updateClock() {
+            try {
+                const now = new Date();
+                
+                // Format Time (e.g., 08:41:05 AM)
+                const timeOptions = {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                };
+                const timeString = now.toLocaleTimeString('en-US', timeOptions);
+                
+                // Format Date (e.g., MON, NOV 30, 2026)
+                const dateOptions = {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                };
+                const dateString = now.toLocaleDateString('en-US', dateOptions);
+
+                const clockEl = document.getElementById('live-clock');
+                const dateEl = document.getElementById('live-date');
+
+                if (clockEl) clockEl.textContent = timeString;
+                if (dateEl) dateEl.textContent = dateString;
+            } catch (error) {
+                console.error('Error updating digital clock:', error);
+            }
+        }
+
+        // Initialize immediately on load and sync interval
+        window.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+        });
+    </script>
+</body>
+</html>
