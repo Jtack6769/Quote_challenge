@@ -20,9 +20,6 @@ body{margin:0;background:#070b14;color:#fff;font-family:Georgia,serif}
 }
 .marquee::before{content:"";position:absolute;inset:5px;border:1px solid #ffe5a588;border-radius:9px;pointer-events:none;z-index:5}
 
-.marquee-track{display:inline-block;white-space:nowrap;animation:marqueeScroll 18s linear infinite}
-@keyframes marqueeScroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-
 .wave-message{position:relative;z-index:2;text-align:center;padding:0 6px;font-size:clamp(9px,2.5vw,39px);font-weight:bold;letter-spacing:.015em;color:#ff3030;text-shadow:0 2px 2px #300000,0 0 5px #ff8a00,0 0 13px #ff6500,0 0 23px #ff4500;opacity:1;transition:opacity .12s}
 .wave-message.hide{opacity:0}
 
@@ -40,10 +37,11 @@ body{margin:0;background:#070b14;color:#fff;font-family:Georgia,serif}
 .dialog-backdrop.open{display:flex}
 .dialog{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border:2px solid #d6a54e;border-radius:12px;background:#101b30;box-shadow:0 0 30px #e6a73a55}
 .dialog h2{margin:0 0 16px;color:#ffdf84}
-.dialog label{display:block;margin:12px 0 5px}
+.dialog fieldset{border:0;margin:12px 0 0;padding:0}
+.dialog legend,.dialog label{display:block;margin:12px 0 5px}
 .dialog textarea{width:100%;min-height:90px;padding:10px;background:#f8f4eb;color:#151515;border-radius:5px;border:0;font:inherit;resize:vertical}
 
-.message-types,.buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.message-types,.buttons{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
 .message-types button,.buttons button{flex:1;min-width:110px;padding:10px 12px;cursor:pointer;border:1px solid #d6a54e;border-radius:5px;font-weight:700;background:#26344c;color:#ffdf84}
 .message-types button[aria-pressed="true"]{background:#e4b45b;color:#17100b;border-color:#ffdf84}
 .buttons{justify-content:flex-end;margin-top:16px}
@@ -53,8 +51,8 @@ body{margin:0;background:#070b14;color:#fff;font-family:Georgia,serif}
 
 /* QUOTE CHALLENGE SCROLLING BANNER */
 .qc-banner{width:100%;overflow:hidden;background:transparent;border:5px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
-.qc-banner-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:qc-scroll 29s linear infinite}
-@keyframes qc-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.qc-banner-text{display:inline-block;white-space:nowrap;animation:qc-scroll 24s linear infinite}
+@keyframes qc-scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 
 /* Interactive theater entrances and hidden bonuses */
 .door-link{position:absolute;display:block;top:43.3%;height:43.8%;z-index:2;cursor:pointer;border-radius:5px}
@@ -80,14 +78,14 @@ body{margin:0;background:#070b14;color:#fff;font-family:Georgia,serif}
 .robot-glow:focus-visible{outline:2px solid #fff08a;outline-offset:2px}
 @keyframes boxFadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 
-.gallery-area{padding:40px 20px;color:inherit;font-family:Georgia,serif;background-color:#080c18;background-image:url('simulacra-workshop-LwBwA1ChRpY-u');background-position:top left;background-size:400px auto;background-repeat:repeat;background-attachment:scroll;box-shadow:inset 0 0 200px rgba(0,0,0,.85)}
+.gallery-area{padding:40px 20px;color:inherit;font-family:Georgia,serif;background-color:#080c18;box-shadow:inset 0 0 200px rgba(0,0,0,.85)}
 .wall-gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px;max-width:1200px;margin:0 auto}
 .gallery-item{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .gallery-item p{margin:0}
 .hanging-frame{position:relative;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;max-width:100%;cursor:zoom-in}
 .hanging-frame:hover,.hanging-frame:focus-visible{transform:none;box-shadow:none;outline:none}
 .hanging-frame:focus-visible{outline:3px solid #fff08a;outline-offset:5px}
-.hanging-frame img{display:block;width:195px;max-width:75%;height:auto;min-height:180px;object-fit:contain;border:0;background:transparent}
+.hanging-frame img{display:block;width:195px;max-width:75vw;height:auto;object-fit:contain;border:0;background:transparent}
 .missing-label{display:none;padding:15px;max-width:260px;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 .hanging-frame.missing{cursor:default}
 .hanging-frame.missing .missing-label{display:block}
@@ -101,7 +99,6 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 .coming-link{display:block;width:fit-content;margin:15px auto;font-size:18px;color:red;text-decoration:none}
 .link{display:block;width:fit-content;margin:14px auto;font-size:17px;color:yellow;text-decoration:none}
 .coming-attractions{font-family:'Brush Script MT',cursive;text-align:center}
-.float-left{float:left;margin:0 15px 15px 0}
 
 .portrait-entry{display:block;position:relative;width:min(420px,calc(100% - 32px));margin:28px auto 40px;padding:0;border:4px solid #cda455;border-radius:12px;overflow:hidden;background:#101b30;color:#fff;cursor:pointer;font:700 18px/1.4 system-ui,sans-serif}
 .portrait-entry img{display:block;width:100%;height:auto}
@@ -119,14 +116,12 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 .theater-controls a,.theater-controls button{padding:10px 16px;border:1px solid #cda455;border-radius:6px;background:#101b30;color:#ffdf84;font:700 16px system-ui;text-decoration:none;cursor:pointer}
 
 @media(max-width:600px){
-  .marquee-track{font-size:clamp(10px,4.1vw,18px)}
   .marquee{border-width:1px}
   .gallery-area{padding:28px 16px}
   .wall-gallery{gap:28px}
   .hanging-frame img{width:min(260px,72vw)}
 }
 @media(prefers-reduced-motion:reduce){
-  .marquee-track{animation-duration:12.5s}
   .qc-banner-text{animation:none;padding-left:0;white-space:normal;text-align:center}
   .hanging-frame{transition:none}
   .wave{display:none}
@@ -140,7 +135,7 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 <body>
 <main class="theater" aria-label="Quote Challenge theater entrance">
   <div class="marquee" aria-label="Animated Quote Challenge welcome messages">
-    <div class="wave-message" id="waveMessage">ARE DRIVE-N-THEATER IS OPEN 24-7 DRIVE IN AND SEE US</div>
+    <div class="wave-message" id="waveMessage">OUR DRIVE-IN THEATER IS OPEN 24-7 DRIVE IN AND SEE US</div>
     <div class="wave" id="wave" aria-hidden="true"></div>
   </div>
   <a class="door-link door-one" href="one-player.html" aria-label="Enter one-player game" title="ADMIT ONE"></a>
@@ -166,12 +161,14 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
     <h2 id="dialogTitle">Quote Challenge Suggestions</h2>
     <form id="suggestionForm">
-      <label>What would you like to send?</label>
-      <div class="message-types" role="group" aria-label="Message type">
-        <button type="button" id="typeBug" aria-pressed="false">Bug Report</button>
-        <button type="button" id="typeSuggestion" aria-pressed="true">Suggestions</button>
-        <button type="button" id="typeComplaint" aria-pressed="false">Complaint</button>
-      </div>
+      <fieldset>
+        <legend>What would you like to send?</legend>
+        <div class="message-types" role="group" aria-label="Message type">
+          <button type="button" id="typeBug" aria-pressed="false">Bug Report</button>
+          <button type="button" id="typeSuggestion" aria-pressed="true">Suggestions</button>
+          <button type="button" id="typeComplaint" aria-pressed="false">Complaint</button>
+        </div>
+      </fieldset>
       <input type="hidden" id="subject" value="Suggestions">
       <label for="message">Your message</label>
       <textarea id="message" required placeholder="Tell us what you found or what you'd like to see..."></textarea>
@@ -185,7 +182,7 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 </div>
 
 <div class="qc-banner">
-  <div class="qc-banner-text"> QUOTE CHALLENGE 8.0 🏁 EXCITING NEW ADVENTURES! ARE HEADING YOOUR WAY ＼(°o°)／ </div>
+  <div class="qc-banner-text">QUOTE CHALLENGE 8.0 &#127937; EXCITING NEW ADVENTURES ARE HEADING YOUR WAY &#65337;(&#176;o&#176;)&#6528）／</div>
 </div>
 
 <div class="coming-attractions">
@@ -203,7 +200,7 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
     </div>
     <h3><a class="link" href="https://github.com/users/Jtack6769/achievements/quickdraw">Launch Achievements</a></h3>
     <div class="gallery-item">
-      <p>Quote Challenge awaits your arival!</p>
+      <p>Quote Challenge awaits your arrival!</p>
       <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2">
         <img src="logans-rail.jpg" alt="Logan's Run rail" loading="lazy">
         <span class="missing-label"></span>
@@ -231,7 +228,7 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
       </div>
     </div>
     <div class="gallery-item">
-      <p>Santuary!?</p>
+      <p>Sanctuary!?</p>
       <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6">
         <img src="olmos.png" alt="Gallery picture 6" loading="lazy">
         <span class="missing-label"></span>
@@ -241,13 +238,13 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 </section>
 
 <dialog class="viewer" aria-label="Enlarged gallery picture">
-  <button class="close" type="button" aria-label="Close enlarged picture">We Have A Runner×</button>
+  <button class="close" type="button" aria-label="Close enlarged picture">We Have A Runner&times;</button>
   <img alt="Enlarged gallery picture">
 </dialog>
 
 <button class="portrait-entry" id="portraitEntry" type="button" aria-haspopup="dialog" aria-controls="entranceMenu">
-  <img src="real-heros.png" alt="Heros raising the flag" loading="lazy">
-  <span>Thanks for checking out Qc 8.0</span>
+  <img src="real-heros.png" alt="Heroes raising the flag" loading="lazy">
+  <span>Thanks for checking out QC 8.0</span>
 </button>
 
 <dialog class="entrance-menu" id="entranceMenu" aria-labelledby="entranceTitle">
@@ -294,9 +291,8 @@ const typeBug = document.getElementById('typeBug');
 const typeSuggestion = document.getElementById('typeSuggestion');
 
 function chooseType(type) {
-  const bug = type === 'Bug Report';
   document.getElementById('subject').value = type;
-  typeBug.setAttribute('aria-pressed', String(bug));
+  typeBug.setAttribute('aria-pressed', String(type === 'Bug Report'));
   typeSuggestion.setAttribute('aria-pressed', String(type === 'Suggestions'));
   document.getElementById('typeComplaint').setAttribute('aria-pressed', String(type === 'Complaint'));
 }
@@ -355,6 +351,7 @@ document.querySelectorAll('.hanging-frame').forEach(frame => {
   };
   photo.addEventListener('error', showMissing);
   photo.addEventListener('load', () => frame.classList.remove('missing'));
+  if (photo.complete && photo.naturalWidth === 0) showMissing();
 
   const open = () => {
     if (frame.classList.contains('missing')) return;
