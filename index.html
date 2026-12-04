@@ -49,10 +49,23 @@ body{margin:0;background:#070b14;color:#fff;font-family:Georgia,serif}
 .message-types button:focus-visible,.buttons button:focus-visible{outline:3px solid #fff08a;outline-offset:2px}
 .help{font-size:14px;color:#d9d9d9;margin-top:15px}
 
-/* QUOTE CHALLENGE SCROLLING BANNER */
-.qc-banner{width:100%;overflow:hidden;background:transparent;border:5px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
-.qc-banner-text{display:inline-block;white-space:nowrap;animation:qc-scroll 24s linear infinite}
-@keyframes qc-scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+/* CENTER DIGITAL CLOCK */
+.center-clock-wrap{display:flex;justify-content:center;padding:14px 16px}
+.center-clock{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:210px;
+  padding:10px 22px;
+  border:2px solid #cda455;
+  border-radius:10px;
+  background:#101b30;
+  color:#ffdf84;
+  font:700 clamp(20px,3vw,28px)/1.2 "Courier New",monospace;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.08em;
+  box-shadow:0 0 18px #e5b84933,inset 0 0 12px #0009;
+}
 
 /* Interactive theater entrances and hidden bonuses */
 .door-link{position:absolute;display:block;top:43.3%;height:43.8%;z-index:2;cursor:pointer;border-radius:5px}
@@ -122,7 +135,6 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
   .hanging-frame img{width:min(260px,72vw)}
 }
 @media(prefers-reduced-motion:reduce){
-  .qc-banner-text{animation:none;padding-left:0;white-space:normal;text-align:center}
   .hanging-frame{transition:none}
   .wave{display:none}
   .wave-message{transition:none}
@@ -157,6 +169,10 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
   <button type="button" id="suggestionsLink">Suggestions / report a bug</button>
 </nav>
 
+<div class="center-clock-wrap">
+  <time class="center-clock" id="theaterClock" aria-label="Current local time">--:--:--</time>
+</div>
+
 <div class="dialog-backdrop" id="backdrop">
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
     <h2 id="dialogTitle">Quote Challenge Suggestions</h2>
@@ -179,10 +195,6 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
     </form>
     <p class="help">Opens your email app with the subject and message filled in. No message is sent until you send it from your email app.</p>
   </section>
-</div>
-
-<div class="qc-banner">
-  <div class="qc-banner-text">QUOTE CHALLENGE 8.0 &#127937; EXCITING NEW ADVENTURES ARE HEADING YOUR WAY &#65337;(&#176;o&#176;)&#6528）／</div>
 </div>
 
 <div class="coming-attractions">
@@ -257,6 +269,19 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 </dialog>
 
 <script>
+const theaterClock = document.getElementById('theaterClock');
+function updateClock() {
+  if (!theaterClock) return;
+  const now = new Date();
+  theaterClock.textContent = now.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
 const slides = [
   { text: "QUOTE CHALLENGE 8.0", direction: 'right', hold: 3000 },
   { text: 'HAPPY HOLIDAY SEASON', direction: 'left', hold: 2500 },
