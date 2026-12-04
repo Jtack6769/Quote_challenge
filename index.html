@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="https://jtack6769.github.io/Quote_challenge/">
 <title>Quote Challenge | Theater 8.0</title>
-<style>45.20%;height:53.1.%;overflow:hidden;background:radial-gradient(ellipse at center,#17356d,#07132e 75%);border-top:2px solid #d89524;border-bottom:6px solid #d89524;display:grid;place-items:center;isolation:isolate;box-shadow:0 0 24px #e5b84955,inset 0 0 20px #000;mask-image:linear-gradient(to right,transparent,#000 6%,#000 100%,transparent)}
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b14;color:#fff;font-family:Georgia,serif}
+
+.theater{position:relative;width:100%;max-width:1280px;aspect-ratio:16/9;margin:0 auto;overflow:hidden;background:#0a101f}
+
+.marquee{position:relative;width:45.2%;height:53.1%;overflow:hidden;background:radial-gradient(ellipse at center,#17356d,#07132e 75%);border-top:2px solid #d89524;border-bottom:6px solid #d89524;display:grid;place-items:center;isolation:isolate;box-shadow:0 0 24px #e5b84955,inset 0 0 20px #000;mask-image:linear-gradient(to right,transparent,#000 6%,#000 100%,transparent)}
 .marquee::after{content:"";position:absolute;inset:-28%;z-index:0;pointer-events:none;opacity:.27;background:repeating-linear-gradient(101deg,transparent 0 30px,#ffc76a12 37px,transparent 51px 82px),radial-gradient(ellipse at 38% 65%,#ff8b301f,transparent 53%),radial-gradient(ellipse at 72% 38%,#a74bff20,transparent 55%);filter:blur(11px);animation:heatDrift 8s ease-in-out infinite alternate;transform-origin:center}
 @keyframes heatDrift{
   0%{transform:translate(-1.5%,2%) skewX(-2deg) scale(1.02);filter:blur(12px)}
@@ -14,10 +20,13 @@
 }
 .marquee::before{content:"";position:absolute;inset:5px;border:1px solid #ffe5a588;border-radius:9px;pointer-events:none;z-index:5}
 
+.marquee-track{display:inline-block;white-space:nowrap;animation:marqueeScroll 18s linear infinite}
+@keyframes marqueeScroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
 .wave-message{position:relative;z-index:2;text-align:center;padding:0 6px;font-size:clamp(9px,2.5vw,39px);font-weight:bold;letter-spacing:.015em;color:#ff3030;text-shadow:0 2px 2px #300000,0 0 5px #ff8a00,0 0 13px #ff6500,0 0 23px #ff4500;opacity:1;transition:opacity .12s}
 .wave-message.hide{opacity:0}
 
-.wave{position:absolute;z-index:3;top:12.%;height:64.2%;width:43.5%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 14px #48caffaa);background:linear-gradient(90deg,transparent 0%,#7130e6c9 16%,#ec366ae8 36%,#ffc444f5 59%,#2cbbffee 82%,transparent 100%)}
+.wave{position:absolute;z-index:3;top:12%;height:64.2%;width:43.5%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 14px #48caffaa);background:linear-gradient(90deg,transparent 0%,#7130e6c9 16%,#ec366ae8 36%,#ffc444f5 59%,#2cbbffee 82%,transparent 100%)}
 .wave.run-right{clip-path:polygon(0 0,100% 0,67% 100%,0 100%);animation:sweepRight 2.2s ease-in-out both}
 .wave.run-left{clip-path:polygon(0 0,100% 0,100% 100%,33% 100%);animation:sweepLeft 2.2s ease-in-out both;background:linear-gradient(270deg,transparent 0%,#7130e6c9 16%,#ec366ae8 36%,#ffc444f5 59%,#2cbbffee 82%,transparent 100%)}
 @keyframes sweepRight{0%{left:0;transform:translateX(-110%);opacity:0}12%{opacity:1}85%{opacity:1}100%{left:100%;transform:translateX(5%);opacity:0}}
@@ -62,24 +71,19 @@
 .secret-portrait{position:absolute;left:25.7%;top:18.8%;width:9.2%;height:5.6%;z-index:2;opacity:.48;filter:brightness(.58) sepia(.4);border:0;background:transparent;padding:0;cursor:pointer;transform:rotate(-5deg)}
 .secret-portrait img{width:100%;height:100%;object-fit:cover}
 .secret-portrait:focus-visible{outline:2px solid #fff}
-  <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DON'T FORGET THE DRIVE-N-THEATER IS OPEN. | DRIVE HAVE A HOT DOS AND SOME POPCARN RELAX WITH YOUR PARTNER AND TRY A ROUND QUOTE CHALLENGE 8.0</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:50vh;background:radial-gradient(ellipse at 50% 0%,#401018,#09080d 70%);color:#fff;font-family:Georgia,serif;display:grid;place-items:center;padding:18px}.wrap{width:min(1050px,100%)}.label{text-align:center;color:#e9c680;letter-spacing:.23em;font:13px system-ui;margin-bottom:14px}.stage{position:relative;overflow:hidden;aspect-ratio:3.4/1;min-height:220px;border:9px ridge #ad7930;box-shadow:0 0 0 3px #ffe2a0,0 0 30px #bd6c16, inset 0 0 30px #000;background:repeating-linear-gradient(90deg,#150f19 0 22px,#211423 22px 44px)}.bulbs{position:absolute;inset:0;pointer-events:none;z-index:3;border:12px dotted #ffe4a2;filter:drop-shadow(0 0 6px #f7ac29)}.track{height:100%;display:flex;width:200%;animation:rotate 24s ease-in-out infinite}.panel{flex:0 0 50%;height:100%;display:grid;place-items:center;position:relative;overflow:hidden}.title{background:radial-gradient(ellipse,#42131a,#120b14 70%)}.title h1{margin:0;text-align:center;font-size:clamp(38px,8vw,100px);line-height:1.05;letter-spacing:.04em;color:#f3ce67;text-shadow:0 2px #4a2206,0 0 14px #f43d26,0 0 36px #b50c20}.title small{font:clamp(10px,1.6vw,19px) system-ui;letter-spacing:.4em;color:#fff0c0}.poster{background:linear-gradient(135deg,#1a2844,#0a101c 60%,#48212a);isolation:isolate}.poster:before{content:"";position:absolute;width:45%;aspect-ratio:1;right:8%;top:-50%;border:18px solid #b6d7e7;border-radius:50%;box-shadow:0 0 60px #68b8e2;opacity:.55}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080b13dd,transparent 70%);z-index:-1}.poster img{position:absolute;width:100%;height:100%;object-fit:cover}.poster-copy{position:relative;text-align:center;padding:15px;text-shadow:0 3px 10px #000,0 0 15px #000}.poster-copy strong{display:block;font-size:clamp(26px,6vw,75px);color:#ffdc91;letter-spacing:.06em}.poster-copy span{font:clamp(12px,2.1vw,25px) system-ui;letter-spacing:.12em}.poster-copy em{display:block;font-size:clamp(13px,2.4vw,27px);margin-top:8px;color:#d9efff}input{max-width:100%;color:#f8deb0}p{font:14px/1.5 system-ui;color:#d6c9bd;text-align:center}button{background:#ad792f;color:#100b0d;border:0;padding:9px 17px;border-radius:6px;cursor:pointer}.controls{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px}@keyframes rotate{0%,38%{transform:translateX(0)}50%,88%{transform:translateX(-50%)}100%{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.track{animation:none}}
-</style></head><body><main class="wrap"><div class="label">THEATER MARQUEE · WORKING PRTHE PRINCESS BRIDEEVIEW</div><div class="stage"><div class="track"><section class="panel title"><div><h1>QUOTE<br>CHALLENGE</h1><center><small>QUOTE CHALLENGE 8.0</small></center></div></section><section class="panel poster" id="poster"><img id="photo" hidden alt="Your Logan's Run poster"><div class="poster-copy" id="fallback"><span>EXCITING NEW ADVENTURES NEXT MONTH</span><strong>THE PRINCESS BRIDE</strong><em>** You write four copies of a letter. I'll send my four fastest ships, one in each direction**<em></div></section></div><div class="bulbs"></div></div><div class="controls"><label>THE PRICESS BRIDE: <input type="file" id="upload" accept="image/*"></label><button id="pause">Pause animation</button></div><p>.</p></main><script>const f=document.querySelector('#upload'),img=document.querySelector('#photo'),fallback=document.querySelector('#fallback'),track=document.querySelector('.track');let url;f.addEventListener('change',()=>{if(url);if(!f.files[0])return;url=.image_c4e267fc.jpgf.files[0]);img.src=url;image_c4e267fc.jpg.hidden=false;fallback.hidden=true});let paused=false;document.querySelector('#pause').onclick=e=>{paused=!paused;track.style.animationPlayState=paused?'paused':'running';e.target.textContent=paused?'Resume animation':'RESUME ANIMATION'};</script>
-</body>
-</html>
-</SCRIPT>
+
 /* Box (rob.png) fade-in & hover glow */
 .robot-glow{position:absolute;left:60.15%;top:80.5%;width:2.15%;height:2.5%;z-index:3;pointer-events:auto;cursor:pointer;border-radius:50%;background:transparent;border:0;padding:0;opacity:0;animation:boxFadeIn 1.2s ease-out .25s forwards}
 .robot-glow img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px #000c)}
 .robot-glow::after{content:'';position:absolute;inset:-35%;border-radius:50%;opacity:0;transition:opacity .2s;background:radial-gradient(circle,#fff08a88,transparent 70%);pointer-events:none}
 .robot-glow:hover::after,.robot-glow:focus-visible::after{opacity:1}
 .robot-glow:focus-visible{outline:2px solid #fff08a;outline-offset:2px}
-@keyframes boxFadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}
-}
-  }
-/* Gallery Wall */
+@keyframes boxFadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
 .gallery-area{padding:40px 20px;color:inherit;font-family:Georgia,serif;background-color:#080c18;background-image:url('simulacra-workshop-LwBwA1ChRpY-u');background-position:top left;background-size:400px auto;background-repeat:repeat;background-attachment:scroll;box-shadow:inset 0 0 200px rgba(0,0,0,.85)}
 .wall-gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px;max-width:1200px;margin:0 auto}
+.gallery-item{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.gallery-item p{margin:0}
 .hanging-frame{position:relative;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;max-width:100%;cursor:zoom-in}
 .hanging-frame:hover,.hanging-frame:focus-visible{transform:none;box-shadow:none;outline:none}
 .hanging-frame:focus-visible{outline:3px solid #fff08a;outline-offset:5px}
@@ -190,36 +194,48 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.9)}
 
 <section class="gallery-area">
   <div class="wall-gallery" aria-label="Framed picture gallery">
-    QUOTE CHALLENGE ENJOY 8.0
-    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1">
-      <img src="logans-run-poster-1280x964.jpg" alt="Logan's Run poster" loading="lazy">
-      <span class="missing-label"></span>
+    <div class="gallery-item">
+      <p>QUOTE CHALLENGE ENJOY 8.0</p>
+      <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1">
+        <img src="logans-run-poster-1280x964.jpg" alt="Logan's Run poster" loading="lazy">
+        <span class="missing-label"></span>
+      </div>
     </div>
     <h3><a class="link" href="https://github.com/users/Jtack6769/achievements/quickdraw">Launch Achievements</a></h3>
-    Quote Challenge awaits your arival!
-    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2">
-      <img src="logans-rail.jpg" alt="Logan's Run rail" loading="lazy">
-      <span class="missing-label"></span>
+    <div class="gallery-item">
+      <p>Quote Challenge awaits your arival!</p>
+      <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2">
+        <img src="logans-rail.jpg" alt="Logan's Run rail" loading="lazy">
+        <span class="missing-label"></span>
+      </div>
     </div>
-    Caught you red handed?
-    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3">
-      <img src="logan-poster.png" alt="Gallery picture 3" loading="lazy">
-      <span class="missing-label"></span>
+    <div class="gallery-item">
+      <p>Caught you red handed?</p>
+      <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3">
+        <img src="logan-poster.png" alt="Gallery picture 3" loading="lazy">
+        <span class="missing-label"></span>
+      </div>
     </div>
-    Harry my man, wasn't he a character.
-    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 4">
-      <img src="image_601e00be.jpg" alt="Gallery picture 4" loading="lazy">
-      <span class="missing-label"></span>
+    <div class="gallery-item">
+      <p>Harry my man, wasn't he a character.</p>
+      <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 4">
+        <img src="image_601e00be.jpg" alt="Gallery picture 4" loading="lazy">
+        <span class="missing-label"></span>
+      </div>
     </div>
-    Time to go **RUNNERS**
-    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 5">
-      <img src="20261020_112745-COLLAGE.jpg" alt="Gallery picture 5" loading="lazy">
-      <span class="missing-label"></span>
+    <div class="gallery-item">
+      <p>Time to go <strong>RUNNERS</strong></p>
+      <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 5">
+        <img src="20261020_112745-COLLAGE.jpg" alt="Gallery picture 5" loading="lazy">
+        <span class="missing-label"></span>
+      </div>
     </div>
-    Santuary!?
-    <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6">
-      <img src="olmos.png" alt="Gallery picture 6" loading="lazy">
-      <span class="missing-label"></span>
+    <div class="gallery-item">
+      <p>Santuary!?</p>
+      <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6">
+        <img src="olmos.png" alt="Gallery picture 6" loading="lazy">
+        <span class="missing-label"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -295,16 +311,19 @@ function closeDialog() {
   formOpener.focus();
 }
 
-openBtn.addEventListener('click', () => {
-  formOpener = openBtn;
-  document.getElementById('dialogTitle').textContent = 'Quote Challenge Suggestions';
-  chooseType('Suggestions');
+function openFeedbackDialog(opener, defaultType, title) {
+  formOpener = opener;
+  document.getElementById('dialogTitle').textContent = title;
+  chooseType(defaultType);
   backdrop.classList.add('open');
   typeSuggestion.focus();
+}
+
+openBtn.addEventListener('click', () => {
+  openFeedbackDialog(openBtn, 'Suggestions', 'Quote Challenge Suggestions');
 });
-document.getElementById('suggestionsLink').addEventListener('click', () => {
-  openBtn.click();
-  formOpener = document.getElementById('suggestionsLink');
+document.getElementById('suggestionsLink').addEventListener('click', function () {
+  openFeedbackDialog(this, 'Suggestions', 'Quote Challenge Suggestions');
 });
 document.getElementById('closeSuggestions').addEventListener('click', closeDialog);
 backdrop.addEventListener('click', e => {
@@ -380,11 +399,7 @@ entranceMenu.addEventListener('close', () => {
 });
 document.getElementById('openComplaint').addEventListener('click', () => {
   entranceMenu.close();
-  formOpener = portraitEntry;
-  chooseType('Complaint');
-  document.getElementById('dialogTitle').textContent = 'Quote Challenge Complaint Form';
-  backdrop.classList.add('open');
-  document.getElementById('message').focus();
+  openFeedbackDialog(portraitEntry, 'Complaint', 'Quote Challenge Complaint Form');
 });
 </script>
 </body>
