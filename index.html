@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"
 <head>
   <body style="margin: 0px; height: 100%; background-color: rgb(14, 14, 14); position: relative;"><img style="display: block;-webkit-user-select: none;margin: auto;cursor: zoom-in;background-color: hsl(0, 0%, 90%);" src="https://raw.githubusercontent.com/Jtack6769/Quote_challenge/refs/heads/main/coackroach.gif" width="514" height="687"><div style="background-color: transparent; border: 0px; padding: 0px; margin: 0px; position: fixed;"></div><div id="file_00000000b72481f5b485bffc07038f7d" style="display: none;"></div></body>
   <meta charset="utf-8">
@@ -55,6 +55,20 @@
     @media(max-width:380px){.control{padding:8px;font-size:11px}.report{width:17%}.marquee-track{font-size:11px}}
   </style>
 </head>
+  .live-clock {
+  position: absolute;
+  z-index: 5;
+  top: 10%;
+  right: 5%;
+  padding: 10px 16px;
+  border: 2px solid #ffe34d;
+  border-radius: 10px;
+  background: #050812cc;
+  color: #fff3c6;
+  font: 700 clamp(20px, 4vw, 42px)/1.2 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px #ffe34d88;
+}
 <body>
   <main class="shell">
     <h1 class="stage-title">Quote Challenge theater entrance</h1>
@@ -66,6 +80,18 @@
       <a class="portrait" href="bonus.html?egg=portrait" aria-label="A hidden portrait of the creator. Find it for a bonus."></a>
       <a class="report" href="mailto:jamest2030@yahoo.com?bcc=jamestackett066@gmail.com&amp;subject=Quote%20Challenge%20bug%20report" aria-label="Report a bug"><img src="assets/report-button.png" alt="Report a bug"></a>
     </section>
+    const liveClock = document.getElementById('liveClock');
+
+function updateClock() {
+  liveClock.textContent = new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit'
+  }).format(new Date());
+}
+
+updateClock();
+setInterval(updateClock, 1000);
     <nav class="controls" aria-label="Quote Challenge options">
       <a class="control" href="one-player.html"><span>ONE PLAYER</span></a>
       <a class="control" href="two-player.html"><span>TWO PLAYER</span></a>
