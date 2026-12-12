@@ -1,4 +1,4 @@
-
+.
 - name: Download a Build Artifact
   uses: actions/download-artifact@v8.0.2
   with:
