@@ -1,4 +1,8 @@
 
+# A first-level heading
+## A second-level heading
+### A third-level heading
+
 - name: Setup Node.js environment
   uses: actions/setup-node@v7.2.0
   with:
