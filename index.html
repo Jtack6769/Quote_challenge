@@ -12,17 +12,17 @@
 :root {
   --lower-wallpaper: url('wallpaper.jpg');
   --lower-bg-color: #080c18;
-  --lower-tile-size: cover;      /* Change to 'cover' if using a full-screen wallpaper */
-  --lower-repeat: no-repeat;     /* Change to 'no-repeat' if using a full-screen wallpaper */
+  --lower-tile-size: cover;
+  --lower-repeat: no-repeat;
 }
 
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#03050b;color:#fff;font-family:system-ui,Arial,sans-serif;overflow-wrap:break-word}
  
-.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logan2story~3.jpg') center/97% 95% no-repeat;overflow:hidden}
+.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logan2story\~3.jpg') center/97% 95% no-repeat;overflow:hidden}
 
 /* Overlay precisely on the artwork's existing illuminated marquee */
-.marquee{position:absolute;left:33.2%;top:9.5%;width:32.8%;height:30%;overflow:hidden;background:radial-gradient(ellipse at center,#17356d,#07132e 75%);border-top:2px solid #d89524;border-bottom:6px solid #d89524;display:grid;place-items:center;isolation:isolate;box-shadow:0 0 24px #e5b84955,inset 0 0 20px #000;mask-image:linear-gradient(to right,transparent,#000 6%,#000 99%,transparent)}
+.marquee{position:absolute;left:33.2%;top:9.5%;width:32.8%;height:30%;overflow:hidden;background:radial-gradient(ellipse at center,#17356d,#07132e 75%);border-top:2px solid #d89524;border-bottom:6px solid #d89524;display:grid;place-items:center;isolation:isolate;box-shadow:0 0 24px #e5b84955,inset 0 0 20px #000;mask-image:linear-gradient(to right,transparent 4%,#000 6%,#000 94%,transparent 96%)}
 .marquee::after{content:"";position:absolute;inset:-28%;z-index:0;pointer-events:none;opacity:.27;background:repeating-linear-gradient(101deg,transparent 0 30px,#ffc76a12 37px,transparent 51px 82px),radial-gradient(ellipse at 38% 65%,#ff8b301f,transparent 53%),radial-gradient(ellipse at 72% 38%,#a74bff20,transparent 55%);filter:blur(11px);animation:heatDrift 8s ease-in-out infinite alternate;transform-origin:center}
 @keyframes heatDrift{
   0%{transform:translate(-1.5%,2%) skewX(-2deg) scale(1.02);filter:blur(12px)}
@@ -137,3 +137,358 @@ html,body{margin:0;min-height:100%;background:#03050b;color:#fff;font-family:sys
 .hanging-frame.missing{cursor:default}
 .hanging-frame.missing .missing-label{display:block}
 .hanging
+</style>
+</head>
+<body>
+
+  <div class="theater">
+    <!-- Marquee with heat-drift neon -->
+    <div class="marquee">
+      <div class="wave-message hide" id="waveMessage">QUOTE CHALLENGE</div>
+    </div>
+
+    <!-- Wave messages (left/right sweeps) -->
+    <div class="wave run-left" style="left:0%"></div>
+    <div class="wave run-right" style="left:50%"></div>
+
+    <!-- Suggestions panel -->
+    <div class="suggestions" id="suggestionsPanel"></div>
+
+    <!-- Dialog for typing answers -->
+    <div class="dialog-backdrop" id="dialogBackdrop">
+      <div class="dialog">
+        <h2 id="dialogTitle"></h2>
+        <div id="dialogText"></div>
+        <div id="dialogInputContainer"></div>
+        <div class="message-types" id="messageTypes"></div>
+        <div class="buttons">
+          <button class="send" id="sendBtn">SEND</button>
+        </div>
+        <div class="help" id="helpText"></div>
+      </div>
+    </div>
+
+    <!-- Theater doors (interactive entrances) -->
+    <div class="door-link" id="doorOne" style="background-image:url('door1.png')"></div>
+    <div class="door-link" id="doorTwo" style="background-image:url('door2.png')"></div>
+
+    <!-- Freddy head (reveals secret portrait) -->
+    <div class="freddy" id="freddy">
+      <img src="freddy-stand.png" class="standing" alt="Freddy Krueger">
+      <img src="freddy-sit.png" class="sitting" style="display:none" alt="Freddy Krueger sitting">
+    </div>
+
+    <!-- Secret portrait trigger -->
+    <div class="secret-portrait" id="secretPortrait">
+      <img src="secret.png" alt="Secret Portrait">
+    </div>
+
+    <!-- Glowing robot box -->
+    <div class="robot-glow" id="robotGlow">
+      <img src="rob.png" alt="Robot Box">
+    </div>
+  </div>
+
+  <!-- LOWER GALLERY WALL -->
+  <div class="gallery-area">
+    <div class="mp4-row">
+      <div class="mp4-slot">
+        <video id="mp4Video1" src="video1.mp4" poster="poster1.jpg" autoplay loop muted playsinline></video>
+      </div>
+      <div class="mp4-slot">
+        <video id="mp4Video2" src="video2.mp4" poster="poster2.jpg" autoplay loop muted playsinline></video>
+      </div>
+    </div>
+
+    <div class="wall-gallery">
+      <!-- Hanging frames will be populated by JS -->
+    </div>
+  </div>
+
+  <!-- Quote Challenge Scrolling Banner -->
+  <div class="qc-banner" id="qcBanner">
+    <div class="qc-banner-text" id="qcBannerText"></div>
+  </div>
+
+  <script>
+    // ====================== CONFIG ======================
+    const QC_QUOTES = [
+      "To be or not to be, that is the question.",
+      "All the world's a stage, and all the men and women merely players.",
+      "The course of true love never did run smooth.",
+      "Brevity is the soul of wit.",
+      "Something is rotten in the state of Denmark.",
+      "The lady doth protest too much, methinks.",
+      "There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.",
+      "The play's the thing, wherein I'll catch the conscience of the king."
+    ];
+
+    // ====================== STATE ======================
+    let currentQuoteIndex = 0;
+    let correctAnswers = 0;
+    let totalAnswers = 0;
+    let isMarqueeOn = false;
+    let suggestionClicked = false;
+    let pendingSuggestions = [];
+    let pendingInput = "";
+
+    // ====================== ELEMENTS ======================
+    const waveMessageEl = document.getElementById('waveMessage');
+    const suggestionsPanel = document.getElementById('suggestionsPanel');
+    const dialogBackdrop = document.getElementById('dialogBackdrop');
+    const dialogTitle = document.getElementById('dialogTitle');
+    const dialogText = document.getElementById('dialogText');
+    const dialogInputContainer = document.getElementById('dialogInputContainer');
+    const messageTypesEl = document.getElementById('messageTypes');
+    const sendBtn = document.getElementById('sendBtn');
+    const helpText = document.getElementById('helpText');
+
+    const doorOne = document.getElementById('doorOne');
+    const doorTwo = document.getElementById('doorTwo');
+    const freddy = document.getElementById('freddy');
+    const secretPortrait = document.getElementById('secretPortrait');
+    const robotGlow = document.getElementById('robotGlow');
+    const qcBannerText = document.getElementById('qcBannerText');
+
+    // ====================== MARQUEE ======================
+    function startMarquee() {
+      if (isMarqueeOn) return;
+      isMarqueeOn = true;
+      waveMessageEl.classList.remove('hide');
+      waveMessageEl.textContent = "QUOTE CHALLENGE";
+
+      // Auto turn off after 4 seconds
+      setTimeout(() => {
+        waveMessageEl.classList.add('hide');
+        isMarqueeOn = false;
+      }, 4000);
+    }
+
+    // ====================== WAVE MESSAGES ======================
+    function showWaveMessage(text) {
+      waveMessageEl.textContent = text;
+      waveMessageEl.classList.remove('hide');
+      setTimeout(() => {
+        waveMessageEl.classList.add('hide');
+      }, 3000);
+    }
+
+    // ====================== DIALOG ======================
+    function openDialog(title, text, suggestions = [], showInput = false, help = "") {
+      dialogTitle.textContent = title;
+      dialogText.textContent = text;
+      helpText.textContent = help;
+
+      messageTypesEl.innerHTML = '';
+      if (suggestions.length > 0) {
+        suggestions.forEach(s => {
+          const btn = document.createElement('button');
+          btn.textContent = s;
+          btn.onclick = () => {
+            pendingSuggestions = [s];
+            handleDialogAnswer(s);
+          };
+          messageTypesEl.appendChild(btn);
+        });
+      }
+
+      if (showInput) {
+        dialogInputContainer.innerHTML = `<textarea id="userAnswer" placeholder="Type your answer here..."></textarea>`;
+        setTimeout(() => {
+          const ta = document.getElementById('userAnswer');
+          ta.focus();
+          ta.addEventListener('keypress', e => {
+            if (e.key === 'Enter') {
+              const ans = ta.value.trim();
+              if (ans) handleDialogAnswer(ans);
+            }
+          });
+        }, 100);
+      } else {
+        dialogInputContainer.innerHTML = '';
+      }
+
+      sendBtn.onclick = () => {
+        const input = document.getElementById('userAnswer');
+        if (input) handleDialogAnswer(input.value.trim());
+      };
+
+      dialogBackdrop.classList.add('open');
+    }
+
+    function closeDialog() {
+      dialogBackdrop.classList.remove('open');
+      dialogInputContainer.innerHTML = '';
+      messageTypesEl.innerHTML = '';
+      sendBtn.onclick = () => {};
+    }
+
+    function handleDialogAnswer(answer) {
+      totalAnswers++;
+      const isCorrect = pendingSuggestions.some(s => 
+        answer.toLowerCase() === s.toLowerCase() || 
+        answer.toLowerCase().includes(s.toLowerCase()) ||
+        s.toLowerCase().includes(answer.toLowerCase())
+      );
+
+      if (isCorrect) {
+        correctAnswers++;
+        showWaveMessage("CORRECT!");
+      } else {
+        showWaveMessage("INCORRECT");
+      }
+
+      closeDialog();
+
+      if (totalAnswers >= 8) {
+        // Show final score
+        const score = Math.round((correctAnswers / totalAnswers) * 100);
+        openDialog("GAME OVER", `You scored \( {score}% ( \){correctAnswers}/${totalAnswers})`, [], false, "Refresh the page to play again!");
+      } else {
+        // Next quote
+        currentQuoteIndex = (currentQuoteIndex + 1) % QC_QUOTES.length;
+        showNextQuote();
+      }
+    }
+
+    // ====================== SHOW NEXT QUOTE ======================
+    function showNextQuote() {
+      const quote = QC_QUOTES[currentQuoteIndex];
+      suggestionsPanel.innerHTML = '';
+      pendingSuggestions = [];
+
+      // Auto-open suggestions panel
+      setTimeout(() => {
+        suggestionsPanel.style.left = "47.3%";
+        suggestionsPanel.style.width = "5.5%";
+
+        // Create suggestion buttons
+        const words = quote.split(' ').filter(w => w.length > 2).slice(0, 6);
+        words.forEach(word => {
+          const btn = document.createElement('button');
+          btn.textContent = word;
+          btn.onclick = () => {
+            suggestionClicked = true;
+            pendingSuggestions = [word];
+            handleDialogAnswer(word);
+          };
+          btn.onmouseover = () => showWaveMessage(word);
+          suggestionsPanel.appendChild(btn);
+        });
+        suggestionClicked = false;
+      }, 800);
+
+      // Show full quote after delay
+      setTimeout(() => {
+        if (!suggestionClicked) {
+          openDialog("QUOTE CHALLENGE", quote, [], true, "Type the correct word or click a suggestion.");
+        }
+      }, 2200);
+    }
+
+    // ====================== DOORS ======================
+    function setupDoors() {
+      doorOne.addEventListener('click', () => {
+        startMarquee();
+        showWaveMessage("DOOR ONE OPENED");
+        // Random quote
+        const randomQuote = QC_QUOTES[Math.floor(Math.random() * QC_QUOTES.length)];
+        openDialog("DOOR ONE", randomQuote, [], false, "Find the hidden quote!");
+      });
+
+      doorTwo.addEventListener('click', () => {
+        startMarquee();
+        showWaveMessage("DOOR TWO OPENED");
+        // Random quote
+        const randomQuote = QC_QUOTES[Math.floor(Math.random() * QC_QUOTES.length)];
+        openDialog("DOOR TWO", randomQuote, [], false, "Find the hidden quote!");
+      });
+    }
+
+    // ====================== FREDDY ======================
+    function setupFreddy() {
+      freddy.addEventListener('click', () => {
+        const standing = freddy.querySelector('.standing');
+        const sitting = freddy.querySelector('.sitting');
+        sitting.style.display = 'block';
+        standing.style.opacity = 0;
+        setTimeout(() => {
+          sitting.style.display = 'none';
+          standing.style.opacity = 1;
+        }, 1800);
+      });
+    }
+
+    // ====================== SECRET PORTRAIT ======================
+    function setupSecretPortrait() {
+      secretPortrait.addEventListener('click', () => {
+        showWaveMessage("SECRET PORTRAIT UNLOCKED!");
+        // Bonus quote
+        const bonus = "The only thing we have to fear is fear itself.";
+        openDialog("SECRET UNLOCKED", bonus, [], false, "Hidden quote revealed!");
+      });
+    }
+
+    // ====================== ROBOT BOX ======================
+    function setupRobot() {
+      robotGlow.addEventListener('click', () => {
+        showWaveMessage("ROBOT BOX OPENED!");
+        // Random quote
+        const randomQuote = QC_QUOTES[Math.floor(Math.random() * QC_QUOTES.length)];
+        openDialog("ROBOT BOX", randomQuote, [], false, "Hidden quote inside!");
+      });
+    }
+
+    // ====================== INITIALIZE ======================
+    function init() {
+      // Show welcome marquee
+      setTimeout(() => {
+        startMarquee();
+      }, 800);
+
+      // Setup all interactive elements
+      setupDoors();
+      setupFreddy();
+      setupSecretPortrait();
+      setupRobot();
+
+      // Show first quote
+      setTimeout(() => {
+        showNextQuote();
+      }, 1500);
+
+      // Keyboard support for dialog
+      document.addEventListener('keydown', e => {
+        if (dialogBackdrop.classList.contains('open') && e.key === 'Escape') {
+          closeDialog();
+        }
+      });
+
+      // Make suggestions panel clickable
+      suggestionsPanel.addEventListener('click', () => {
+        if (suggestionsPanel.children.length > 0) {
+          showWaveMessage("Hint used!");
+          // Auto-answer first suggestion
+          const firstBtn = suggestionsPanel.children[0];
+          if (firstBtn) {
+            pendingSuggestions = [firstBtn.textContent];
+            handleDialogAnswer(firstBtn.textContent);
+          }
+        }
+      });
+
+      // Start the first wave messages
+      const waves = document.querySelectorAll('.wave');
+      waves.forEach((w, i) => {
+        setTimeout(() => {
+          w.style.opacity = 0.6;
+          setTimeout(() => w.style.opacity = 0, 1800);
+        }, i * 800);
+      });
+    }
+
+    // Start everything
+    window.onload = init;
+  </script>
+</body>
+</html>
