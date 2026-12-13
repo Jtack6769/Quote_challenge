@@ -1,494 +1,132 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<base href="https://jtack6769.github.io/Quote_challenge/">
-<title>Quote Challenge | Theater 8.0</title>
-<style>
-/* ==========================================================================
-   === EASY-SWAP LOWER WALLPAPER (CHANGE YOUR LOWER BACKGROUND IMAGE HERE) ===
-   ========================================================================== */
-:root {
-  --lower-wallpaper: url('rob.png');
-  --lower-bg-color: #080c18;
-  --lower-tile-size: cover;
-  --lower-repeat: no-repeat;
+<section class="gallery-area">
+<main class="wall-gallery" aria-label="Framed picture gallery">
+    One of these days you'll be escaping from me!
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 1"><img src="ElvisDead_EscapeNY_gic_web_3_1080x.jpg" alt="Gallery picture 1" loading="lazy"><span class="missing-label"></span></div>
+    <h3><a class="link"              tackett he is here
+            href="https://github.com/users/Jtack6769/achievements/quickdraw">Launch Achievements</a></h3>
+    Just so you all know it's a lot of fun describing posters to the AI to get these fantastic posters!
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 2"><img src="CL85106.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing-label"></span></div>
+    Now i really like this Pic, he is a sad character really.
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 3"><img src="IMG_20260909_203401795_HDR.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing-label"></span></div>
+    Harry my man, wasn't he a character.
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 4"><img src="harry-mudd.png" alt="Gallery picture 4" loading="lazy"><span class="missing-label"></span></div>
+    The Captain that started it all simply (Kirk)
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 5"><img src="IMG_20260913_064817432~2.jpg" alt="Gallery picture 5" loading="lazy"><span class="missing-label"></span></div>
+    But this guy! you know!✌️
+  <div class="hanging-frame" tabindex="0" role="button" aria-label="Enlarge gallery picture 6"><img src="secret-portrait.png" alt="Gallery picture 6" loading="lazy"><span class="missing-label"></span></div>
+</main>
+</section>
+<dialog class="viewer" aria-label="Enlarged gallery picture">
+  <button class="close" type="button" aria-label="Close enlarged picture">Beam me up ×</button>
+  <img alt="Enlarged gallery picture">
+</dialog>
+<script>
+// EDIT THESE THREE TEXT VALUES to change the top marquee messages.
+const slides=[
+  {text:"WELCOME TO QUOTE CHALLENGE 7.5 IT'S A NEW DAY!",direction:'right',hold:3000},
+  {text:'THE QUOTES ARE OVERFLOWING AND WE WISH YOU A HAPPY HOLIDAY SEASON',direction:'left',hold:2500},
+  {text:'QC IS ALWAYS DREAMING UP FUN FOR YOU SO TUNE UP YOUR MIND AND ENJOY THE TRIP DOWN MEMORY LANE!',direction:'right',hold:4000}
+];
+const waveMessage=document.getElementById('waveMessage');
+const wave=document.getElementById('wave');
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function start(){
+  let index=0;
+  while(true){
+    const slide=slides[index];
+    wave.className='wave';
+    void wave.offsetWidth;
+    wave.classList.add(slide.direction==='right'?'run-right':'run-left');
+    await sleep(900);
+    waveMessage.classList.add('hide');
+    await sleep(150);
+    waveMessage.textContent=slide.text;
+    waveMessage.classList.remove('hide');
+    await sleep(1150);
+    await sleep(slide.hold);
+        await sleep(slide.hold);
+    index=(index+1)%slides.length;
+  }
 }
-
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#03050b;color:#fff;font-family:system-ui,Arial,sans-serif;overflow-wrap:break-word}
- 
-.theater{position:relative;width:100%;max-width:1648px;aspect-ratio:1648/928;margin:auto;background:url('logan2story\~3.jpg') center/97% 95% no-repeat;overflow:hidden}
-
-/* Overlay precisely on the artwork's existing illuminated marquee */
-.marquee{position:absolute;left:33.2%;top:9.5%;width:32.8%;height:30%;overflow:hidden;background:radial-gradient(ellipse at center,#17356d,#07132e 75%);border-top:2px solid #d89524;border-bottom:6px solid #d89524;display:grid;place-items:center;isolation:isolate;box-shadow:0 0 24px #e5b84955,inset 0 0 20px #000;mask-image:linear-gradient(to right,transparent 4%,#000 6%,#000 94%,transparent 96%)}
-.marquee::after{content:"";position:absolute;inset:-28%;z-index:0;pointer-events:none;opacity:.27;background:repeating-linear-gradient(101deg,transparent 0 30px,#ffc76a12 37px,transparent 51px 82px),radial-gradient(ellipse at 38% 65%,#ff8b301f,transparent 53%),radial-gradient(ellipse at 72% 38%,#a74bff20,transparent 55%);filter:blur(11px);animation:heatDrift 8s ease-in-out infinite alternate;transform-origin:center}
-@keyframes heatDrift{
-  0%{transform:translate(-1.5%,2%) skewX(-2deg) scale(1.02);filter:blur(12px)}
-  50%{transform:translate(1%,-1.5%) skewX(2deg) scale(1.06);filter:blur(8px)}
-  100%{transform:translate(-.5%,1%) skewX(-1deg) scale(1.03);filter:blur(13px)}
+start();
+const backdrop=document.getElementById('backdrop');
+const openBtn=document.getElementById('openSuggestions');
+const typeBug=document.getElementById('typeBug');
+const typeSuggestion=document.getElementById('typeSuggestion');
+function chooseType(type){
+  const bug=type==='Bug Report';
+  document.getElementById('subject').value=type;
+  typeBug.setAttribute('aria-pressed',String(bug));
+  typeSuggestion.setAttribute('aria-pressed',String(type==='Suggestions'));
+  document.getElementById('typeComplaint').setAttribute('aria-pressed',String(type==='Complaint'));
 }
-.marquee::before{content:"";position:absolute;inset:5px;border:1px solid #ffe5a588;border-radius:9px;pointer-events:none;z-index:5}
+document.getElementById('typeComplaint').addEventListener('click',()=>chooseType('Complaint'));
+typeBug.addEventListener('click',()=>chooseType('Bug Report'));
+typeSuggestion.addEventListener('click',()=>chooseType('Suggestions'));
+let formOpener=openBtn;
+function closeDialog(){backdrop.classList.remove('open');formOpener.focus()}
+openBtn.addEventListener('click',()=>{formOpener=openBtn;document.getElementById('dialogTitle').textContent='Quote Challenge Suggestions';chooseType('Suggestions');backdrop.classList.add('open');typeSuggestion.focus()});
+document.getElementById('suggestionsLink').addEventListener('click',()=>{openBtn.click();formOpener=document.getElementById('suggestionsLink')});
+document.getElementById('closeSuggestions').addEventListener('click',closeDialog);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeDialog()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))closeDialog()});
+document.getElementById('suggestionForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const subject='Quote Challenge - '+document.getElementById('subject').value;
+ const message=document.getElementById('message').value;
+ window.location.href='mailto:qcchallenger67@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+});
+const viewer=document.querySelector('.viewer');
+const enlargedImage=viewer.querySelector('img');
+const closeButton=viewer.querySelector('.close');
+let lastFrame=null;
+document.querySelectorAll('.hanging-frame').forEach(frame=>{
+ const photo=frame.querySelector('img');
+ const showMissing=()=>{
+  frame.classList.add('missing');
+  frame.querySelector('.missing-label').textContent='Picture not found: '+photo.getAttribute('src');
+  frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('aria-label');
+ };
+ photo.addEventListener('error',showMissing);
+ // Lazy pictures may be complete with no pixels before a request starts.
+ photo.addEventListener('load',()=>frame.classList.remove('missing'));
+ const open=()=>{
+  if(frame.classList.contains('missing'))return;
+  lastFrame=frame;enlargedImage.src=photo.src;enlargedImage.alt=photo.alt;
+  viewer.showModal();closeButton.focus();
+ };
+ frame.addEventListener('click',open);
+ frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+closeButton.addEventListener('click',()=>viewer.close());
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>{enlargedImage.removeAttribute('src');if(lastFrame)lastFrame.focus()});
+</script>
 
-.wave-message{position:relative;z-index:2;text-align:center;padding:0 6px;font-size:clamp(9px,2.5vw,39px);font-weight:bold;letter-spacing:.015em;color:#ff3030;text-shadow:0 2px 2px #300000,0 0 5px #ff8a00,0 0 13px #ff6500,0 0 23px #ff4500;opacity:1;transition:opacity .12s}
-.wave-message.hide{opacity:0}
-
-.wave{position:absolute;z-index:3;top:-12%;height:124%;width:85%;pointer-events:none;opacity:0;filter:drop-shadow(0 0 14px #48caffaa);background:linear-gradient(90deg,transparent 0%,#7130e6c9 16%,#ec366ae8 36%,#ffc444f5 59%,#2cbbffee 82%,transparent 100%)}
-.wave.run-right{clip-path:polygon(0 0,100% 0,67% 100%,0 100%);animation:sweepRight 2.2s ease-in-out both}
-.wave.run-left{clip-path:polygon(0 0,100% 0,100% 100%,33% 100%);animation:sweepLeft 2.2s ease-in-out both;background:linear-gradient(270deg,transparent 0%,#7130e6c9 16%,#ec366ae8 36%,#ffc444f5 59%,#2cbbffee 82%,transparent 100%)}
-@keyframes sweepRight{0%{left:0;transform:translateX(-110%);opacity:0}12%{opacity:1}85%{opacity:1}100%{left:100%;transform:translateX(5%);opacity:0}}
-@keyframes sweepLeft{0%{right:0;transform:translateX(110%);opacity:0}12%{opacity:1}85%{opacity:1}100%{right:100%;transform:translateX(-5%);opacity:0}}
-
-.suggestions{z-index:4;position:absolute;left:47.3%;top:4.5%;width:5.5%;height:9.3%;border:0;background:transparent;cursor:pointer;border-radius:10px}
-.suggestions:focus-visible{outline:3px solid #fff08a;outline-offset:3px}
-.suggestions:hover{box-shadow:0 0 15px 4px #ffe08388}
-
-.dialog-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:100;overflow-y:auto}
-.dialog-backdrop.open{display:flex}
-.dialog{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border:2px solid #d6a54e;border-radius:12px;background:#101b30;box-shadow:0 0 30px #e6a73a55}
-.dialog h2{margin:0 0 16px;color:#ffdf84}
-.dialog label{display:block;margin:12px 0 5px}
-.dialog textarea{width:100%;min-height:90px;padding:10px;background:#f8f4eb;color:#151515;border-radius:5px;border:0;font:inherit;resize:vertical}
-
-.message-types,.buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
-.message-types button,.buttons button{flex:1;min-width:110px;padding:10px 12px;cursor:pointer;border:1px solid #d6a54e;border-radius:5px;font-weight:700;background:#26344c;color:#ffdf84}
-.message-types button[aria-pressed="true"]{background:#e4b45b;color:#17100b;border-color:#ffdf84}
-.buttons{justify-content:flex-end;margin-top:16px}
-.buttons .send{background:#e4b45b;color:#17100b}
-.message-types button:focus-visible,.buttons button:focus-visible{outline:3px solid #fff08a;outline-offset:2px}
-.help{font-size:14px;color:#d9d9d9;margin-top:15px}
-
-/* QUOTE CHALLENGE SCROLLING BANNER */
-.qc-banner{width:100%;overflow:hidden;background:transparent;border:5px solid transparent;border-radius:6px;padding:12px 0;color:inherit;font:bold 18px Arial,sans-serif}
-.qc-banner-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:qc-scroll 29s linear infinite}
-@keyframes qc-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-
-/* Interactive theater entrances and hidden bonuses */
-.door-link{position:absolute;display:block;top:43.3%;height:43.8%;z-index:2;cursor:pointer;border-radius:5px}
-.door-one{left:32.5%;width:14.4%}
-.door-two{left:52.9%;width:13.8%}
-.door-link:focus-visible{outline:3px solid #fff39b;outline-offset:2px}
-
-.freddy{position:absolute;left:44.5%;bottom:6.4%;width:8.3%;height:18%;z-index:3;cursor:pointer;background:none;border:0;padding:0}
-.freddy img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 3px #0009)}
-.freddy .standing{opacity:0}
-.freddy:hover .standing,.freddy:focus-visible .standing,.freddy:active .standing{opacity:1}
-.freddy:hover .sitting,.freddy:focus-visible .sitting,.freddy:active .sitting{opacity:0}
-
-.secret-portrait{position:absolute;left:18.7%;top:37.8%;width:4.2%;height:10.6%;z-index:2;opacity:.48;filter:brightness(.58) sepia(.4);border:0;background:transparent;padding:0;cursor:pointer;transform:rotate(-5deg)}
-.secret-portrait img{width:100%;height:100%;object-fit:cover}
-.secret-portrait:focus-visible{outline:2px solid #fff}
-
-/* Box (rob.png) fade-in & hover glow */
-.robot-glow{position:absolute;left:60.15%;top:80.5%;width:2.15%;height:2.5%;z-index:3;pointer-events:auto;cursor:pointer;border-radius:50%;background:transparent;border:0;padding:0;opacity:0;animation:boxFadeIn 1.2s ease-out .25s forwards}
-.robot-glow img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px #000c)}
-.robot-glow::after{content:'';position:absolute;inset:-35%;border-radius:50%;opacity:0;transition:opacity .2s;background:radial-gradient(circle,#fff08a88,transparent 70%);pointer-events:none}
-.robot-glow:hover::after,.robot-glow:focus-visible::after{opacity:1}
-.robot-glow:focus-visible{outline:2px solid #fff08a;outline-offset:2px}
-@keyframes boxFadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-
-/* ==========================================================================
-   LOWER GALLERY WALL (CONTROLLED BY --lower-wallpaper IN :root AT TOP)
-   ========================================================================== */
-.gallery-area{
-  padding:40px 20px;
-  color:inherit;
-  font-family:Georgia,serif;
-  background-color:var(--lower-bg-color);
-  background-image:var(--lower-wallpaper);
-  background-position:center center;
-  background-size:var(--lower-tile-size);
-  background-repeat:var(--lower-repeat);
-  background-attachment:fixed;
-  box-shadow:inset 0 0 200px rgba(0,0,0,.85);
-}
-
-/* 2 MP4 SLOTS ABOVE THE LOWER PICS */
-.mp4-row{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
-  max-width:1100px;
-  margin:0 auto 44px;
-}
-.mp4-slot{
-  background:rgba(16,27,48,.88);
-  border:3px solid #cda455;
-  border-radius:10px;
-  padding:10px;
-  box-shadow:0 8px 24px rgba(0,0,0,.75);
-}
-.mp4-slot video{
-  display:block;
-  width:100%;
-  aspect-ratio:16/9;
-  background:#000;
-  border-radius:6px;
-  object-fit:cover;
-}
-
-.wall-gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px;max-width:1200px;margin:0 auto}
-.hanging-frame{position:relative;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;max-width:100%;cursor:zoom-in}
-.hanging-frame:hover,.hanging-frame:focus-visible{transform:none;box-shadow:none;outline:none}
-.hanging-frame:focus-visible{outline:3px solid #fff08a;outline-offset:5px}
-.hanging-frame img{display:block;width:195px;max-width:75%;height:auto;min-height:180px;object-fit:contain;border:0;background:transparent}
-.missing-label{display:none;padding:15px;max-width:260px;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
-.hanging-frame.missing{cursor:default}
-.hanging-frame.missing .missing-label{display:block}
-.hanging
-</style>
-</head>
-<body>
-
-  <div class="theater">
-    <!-- Marquee with heat-drift neon -->
-    <div class="marquee">
-      <div class="wave-message hide" id="waveMessage">QUOTE CHALLENGE</div>
-    </div>
-
-    <!-- Wave messages (left/right sweeps) -->
-    <div class="wave run-left" style="left:0%"></div>
-    <div class="wave run-right" style="left:50%"></div>
-
-    <!-- Suggestions panel -->
-    <div class="suggestions" id="suggestionsPanel"></div>
-
-    <!-- Dialog for typing answers -->
-    <div class="dialog-backdrop" id="dialogBackdrop">
-      <div class="dialog">
-        <h2 id="dialogTitle"></h2>
-        <div id="dialogText"></div>
-        <div id="dialogInputContainer"></div>
-        <div class="message-types" id="messageTypes"></div>
-        <div class="buttons">
-          <button class="send" id="sendBtn">SEND</button>
-        </div>
-        <div class="help" id="helpText"></div>
-      </div>
-    </div>
-
-    <!-- Theater doors (interactive entrances) -->
-    <div class="door-link" id="doorOne" style="background-image:url('door1.png')"></div>
-    <div class="door-link" id="doorTwo" style="background-image:url('door2.png')"></div>
-
-    <!-- Freddy head (reveals secret portrait) -->
-    <div class="freddy" id="freddy">
-      <img src="freddy-stand.png" class="standing" alt="Freddy Krueger">
-      <img src="freddy-sit.png" class="sitting" style="display:none" alt="Freddy Krueger sitting">
-    </div>
-
-    <!-- Secret portrait trigger -->
-    <div class="secret-portrait" id="secretPortrait">
-      <img src="secret.png" alt="Secret Portrait">
-    </div>
-
-    <!-- Glowing robot box -->
-    <div class="robot-glow" id="robotGlow">
-      <img src="rob.png" alt="Robot Box">
-    </div>
+<button class="portrait-entry" id="portraitEntry" type="button" aria-haspopup="dialog" aria-controls="entranceMenu">
+  <img src="Screenshot_20261103-143516_Messages~2.jpg" alt="Captain Jtack freaking out" loading="lazy">
+  <span>Feeling a little crazy?<br>Tap for Lunatic Fringe or the complaint form</span>
+</button>
+<dialog class="entrance-menu" id="entranceMenu" aria-labelledby="entranceTitle">
+  <h2 id="entranceTitle">Where would you like to go?</h2>
+  <div class="entrance-options">
+    <a href="lunatic_fringe.html">Enter the Lunatic Fringe</a>
+    <button type="button" id="openComplaint">Open the complaint form</button>
+    <button type="button" id="closeEntrance">Go back</button>
   </div>
-
-  <!-- LOWER GALLERY WALL -->
-  <div class="gallery-area">
-    <div class="mp4-row">
-      <div class="mp4-slot">
-        <video id="mp4Video1" src="video1.mp4" poster="poster1.jpg" autoplay loop muted playsinline></video>
-      </div>
-      <div class="mp4-slot">
-        <video id="mp4Video2" src="video2.mp4" poster="poster2.jpg" autoplay loop muted playsinline></video>
-      </div>
-    </div>
-
-    <div class="wall-gallery">
-      <!-- Hanging frames will be populated by JS -->
-    </div>
-  </div>
-
-  <!-- Quote Challenge Scrolling Banner -->
-  <div class="qc-banner" id="qcBanner">
-    <div class="qc-banner-text" id="qcBannerText"></div>
-  </div>
-
-  <script>
-    // ====================== CONFIG ======================
-    const QC_QUOTES = [
-      "To be or not to be, that is the question.",
-      "All the world's a stage, and all the men and women merely players.",
-      "The course of true love never did run smooth.",
-      "Brevity is the soul of wit.",
-      "Something is rotten in the state of Denmark.",
-      "The lady doth protest too much, methinks.",
-      "There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.",
-      "The play's the thing, wherein I'll catch the conscience of the king."
-    ];
-
-    // ====================== STATE ======================
-    let currentQuoteIndex = 0;
-    let correctAnswers = 0;
-    let totalAnswers = 0;
-    let isMarqueeOn = false;
-    let suggestionClicked = false;
-    let pendingSuggestions = [];
-    let pendingInput = "";
-
-    // ====================== ELEMENTS ======================
-    const waveMessageEl = document.getElementById('waveMessage');
-    const suggestionsPanel = document.getElementById('suggestionsPanel');
-    const dialogBackdrop = document.getElementById('dialogBackdrop');
-    const dialogTitle = document.getElementById('dialogTitle');
-    const dialogText = document.getElementById('dialogText');
-    const dialogInputContainer = document.getElementById('dialogInputContainer');
-    const messageTypesEl = document.getElementById('messageTypes');
-    const sendBtn = document.getElementById('sendBtn');
-    const helpText = document.getElementById('helpText');
-
-    const doorOne = document.getElementById('doorOne');
-    const doorTwo = document.getElementById('doorTwo');
-    const freddy = document.getElementById('freddy');
-    const secretPortrait = document.getElementById('secretPortrait');
-    const robotGlow = document.getElementById('robotGlow');
-    const qcBannerText = document.getElementById('qcBannerText');
-
-    // ====================== MARQUEE ======================
-    function startMarquee() {
-      if (isMarqueeOn) return;
-      isMarqueeOn = true;
-      waveMessageEl.classList.remove('hide');
-      waveMessageEl.textContent = "QUOTE CHALLENGE";
-
-      // Auto turn off after 4 seconds
-      setTimeout(() => {
-        waveMessageEl.classList.add('hide');
-        isMarqueeOn = false;
-      }, 4000);
-    }
-
-    // ====================== WAVE MESSAGES ======================
-    function showWaveMessage(text) {
-      waveMessageEl.textContent = text;
-      waveMessageEl.classList.remove('hide');
-      setTimeout(() => {
-        waveMessageEl.classList.add('hide');
-      }, 3000);
-    }
-
-    // ====================== DIALOG ======================
-    function openDialog(title, text, suggestions = [], showInput = false, help = "") {
-      dialogTitle.textContent = title;
-      dialogText.textContent = text;
-      helpText.textContent = help;
-
-      messageTypesEl.innerHTML = '';
-      if (suggestions.length > 0) {
-        suggestions.forEach(s => {
-          const btn = document.createElement('button');
-          btn.textContent = s;
-          btn.onclick = () => {
-            pendingSuggestions = [s];
-            handleDialogAnswer(s);
-          };
-          messageTypesEl.appendChild(btn);
-        });
-      }
-
-      if (showInput) {
-        dialogInputContainer.innerHTML = `<textarea id="userAnswer" placeholder="Type your answer here..."></textarea>`;
-        setTimeout(() => {
-          const ta = document.getElementById('userAnswer');
-          ta.focus();
-          ta.addEventListener('keypress', e => {
-            if (e.key === 'Enter') {
-              const ans = ta.value.trim();
-              if (ans) handleDialogAnswer(ans);
-            }
-          });
-        }, 100);
-      } else {
-        dialogInputContainer.innerHTML = '';
-      }
-
-      sendBtn.onclick = () => {
-        const input = document.getElementById('userAnswer');
-        if (input) handleDialogAnswer(input.value.trim());
-      };
-
-      dialogBackdrop.classList.add('open');
-    }
-
-    function closeDialog() {
-      dialogBackdrop.classList.remove('open');
-      dialogInputContainer.innerHTML = '';
-      messageTypesEl.innerHTML = '';
-      sendBtn.onclick = () => {};
-    }
-
-    function handleDialogAnswer(answer) {
-      totalAnswers++;
-      const isCorrect = pendingSuggestions.some(s => 
-        answer.toLowerCase() === s.toLowerCase() || 
-        answer.toLowerCase().includes(s.toLowerCase()) ||
-        s.toLowerCase().includes(answer.toLowerCase())
-      );
-
-      if (isCorrect) {
-        correctAnswers++;
-        showWaveMessage("CORRECT!");
-      } else {
-        showWaveMessage("INCORRECT");
-      }
-
-      closeDialog();
-
-      if (totalAnswers >= 8) {
-        // Show final score
-        const score = Math.round((correctAnswers / totalAnswers) * 100);
-        openDialog("GAME OVER", `You scored \( {score}% ( \){correctAnswers}/${totalAnswers})`, [], false, "Refresh the page to play again!");
-      } else {
-        // Next quote
-        currentQuoteIndex = (currentQuoteIndex + 1) % QC_QUOTES.length;
-        showNextQuote();
-      }
-    }
-
-    // ====================== SHOW NEXT QUOTE ======================
-    function showNextQuote() {
-      const quote = QC_QUOTES[currentQuoteIndex];
-      suggestionsPanel.innerHTML = '';
-      pendingSuggestions = [];
-
-      // Auto-open suggestions panel
-      setTimeout(() => {
-        suggestionsPanel.style.left = "47.3%";
-        suggestionsPanel.style.width = "5.5%";
-
-        // Create suggestion buttons
-        const words = quote.split(' ').filter(w => w.length > 2).slice(0, 6);
-        words.forEach(word => {
-          const btn = document.createElement('button');
-          btn.textContent = word;
-          btn.onclick = () => {
-            suggestionClicked = true;
-            pendingSuggestions = [word];
-            handleDialogAnswer(word);
-          };
-          btn.onmouseover = () => showWaveMessage(word);
-          suggestionsPanel.appendChild(btn);
-        });
-        suggestionClicked = false;
-      }, 800);
-
-      // Show full quote after delay
-      setTimeout(() => {
-        if (!suggestionClicked) {
-          openDialog("QUOTE CHALLENGE", quote, [], true, "Type the correct word or click a suggestion.");
-        }
-      }, 2200);
-    }
-
-    // ====================== DOORS ======================
-    function setupDoors() {
-      doorOne.addEventListener('click', () => {
-        startMarquee();
-        showWaveMessage("DOOR ONE OPENED");
-        // Random quote
-        const randomQuote = QC_QUOTES[Math.floor(Math.random() * QC_QUOTES.length)];
-        openDialog("DOOR ONE", randomQuote, [], false, "Find the hidden quote!");
-      });
-
-      doorTwo.addEventListener('click', () => {
-        startMarquee();
-        showWaveMessage("DOOR TWO OPENED");
-        // Random quote
-        const randomQuote = QC_QUOTES[Math.floor(Math.random() * QC_QUOTES.length)];
-        openDialog("DOOR TWO", randomQuote, [], false, "Find the hidden quote!");
-      });
-    }
-
-    // ====================== FREDDY ======================
-    function setupFreddy() {
-      freddy.addEventListener('click', () => {
-        const standing = freddy.querySelector('.standing');
-        const sitting = freddy.querySelector('.sitting');
-        sitting.style.display = 'block';
-        standing.style.opacity = 0;
-        setTimeout(() => {
-          sitting.style.display = 'none';
-          standing.style.opacity = 1;
-        }, 1800);
-      });
-    }
-
-    // ====================== SECRET PORTRAIT ======================
-    function setupSecretPortrait() {
-      secretPortrait.addEventListener('click', () => {
-        showWaveMessage("SECRET PORTRAIT UNLOCKED!");
-        // Bonus quote
-        const bonus = "The only thing we have to fear is fear itself.";
-        openDialog("SECRET UNLOCKED", bonus, [], false, "Hidden quote revealed!");
-      });
-    }
-
-    // ====================== ROBOT BOX ======================
-    function setupRobot() {
-      robotGlow.addEventListener('click', () => {
-        showWaveMessage("ROBOT BOX OPENED!");
-        // Random quote
-        const randomQuote = QC_QUOTES[Math.floor(Math.random() * QC_QUOTES.length)];
-        openDialog("ROBOT BOX", randomQuote, [], false, "Hidden quote inside!");
-      });
-    }
-
-    // ====================== INITIALIZE ======================
-    function init() {
-      // Show welcome marquee
-      setTimeout(() => {
-        startMarquee();
-      }, 800);
-
-      // Setup all interactive elements
-      setupDoors();
-      setupFreddy();
-      setupSecretPortrait();
-      setupRobot();
-
-      // Show first quote
-      setTimeout(() => {
-        showNextQuote();
-      }, 1500);
-
-      // Keyboard support for dialog
-      document.addEventListener('keydown', e => {
-        if (dialogBackdrop.classList.contains('open') && e.key === 'Escape') {
-          closeDialog();
-        }
-      });
-
-      // Make suggestions panel clickable
-      suggestionsPanel.addEventListener('click', () => {
-        if (suggestionsPanel.children.length > 0) {
-          showWaveMessage("Hint used!");
-          // Auto-answer first suggestion
-          const firstBtn = suggestionsPanel.children[0];
-          if (firstBtn) {
-            pendingSuggestions = [firstBtn.textContent];
-            handleDialogAnswer(firstBtn.textContent);
-          }
-        }
-      });
-
-      // Start the first wave messages
-      const waves = document.querySelectorAll('.wave');
-      waves.forEach((w, i) => {
-        setTimeout(() => {
-          w.style.opacity = 0.6;
-          setTimeout(() => w.style.opacity = 0, 1800);
-        }, i * 800);
-      });
-    }
-
-    // Start everything
-    window.onload = init;
-  </script>
+</dialog>
+<script>
+const portraitEntry=document.getElementById('portraitEntry');
+const entranceMenu=document.getElementById('entranceMenu');
+portraitEntry.addEventListener('click',()=>entranceMenu.showModal());
+document.getElementById('closeEntrance').addEventListener('click',()=>entranceMenu.close());
+entranceMenu.addEventListener('click',e=>{if(e.target===entranceMenu){const r=entranceMenu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)entranceMenu.close()}});
+entranceMenu.addEventListener('close',()=>{if(!backdrop.classList.contains('open'))portraitEntry.focus()});
+document.getElementById('openComplaint').addEventListener('click',()=>{
+ entranceMenu.close();formOpener=portraitEntry;chooseType('Complaint');
+ document.getElementById('dialogTitle').textContent='Quote Challenge Complaint Form';
+ backdrop.classList.add('open');document.getElementById('message').focus();
+});
+</script>
 </body>
 </html>
