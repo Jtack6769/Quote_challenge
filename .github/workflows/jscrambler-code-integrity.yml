@@ -1,0 +1,1 @@
+Please complete the final step of the Jscrambler Code Integrity workflow by adding the required action block, using the ACCESS_TOKEN, SECRET_KEY, and APPLICATION_ID environment variables, while ensuring it points to the correct build directory.
