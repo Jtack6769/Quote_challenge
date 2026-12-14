@@ -73,6 +73,25 @@ body{overflow-wrap:break-word}
 </style>
 </head>
 <body>
+  
+  html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  
+  /* Background settings */
+  background-image: url('rocky-cliff.avif');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  
+  /* Choose ONE of the two lines below: */
+  background-size: cover;      /* Fills screen without distorting (may crop edges) */
+  /* background-size: 100% 100%; */ /* Forces exact stretch (may squish/distort image) */
+}
+
 
 <header class="wall" aria-label="Quote Challenge seaside wall entrance">
   <div class="banner" aria-hidden="true">
