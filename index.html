@@ -38,4 +38,116 @@ body{overflow-wrap:break-word}
 .sign:hover,.sign:focus-visible{opacity:1;box-shadow:0 6px 18px rgba(0,0,0,.85),0 0 14px rgba(255,205,110,.45),inset 0 1px 0 rgba(255,230,180,.3)}
 .sign:focus-visible{outline:3px solid #ffe9a8;outline-offset:3px}
 .sign-one{left:43.5%;top:50%;transform:rotate(-1.6deg)}
-.sign-two{left:15.5%;top:27%;transform:rotate(2deg
+.sign-two{left:15.5%;top:27%;transform:rotate(2deg)}
+.sign-chat{left:2.5%;top:52%;transform:rotate(-2.4deg)}
+.sign-exit{left:5%;top:82%;transform:rotate(1.4deg)}
+@media(max-width:640px){
+  .sign{padding:.45em .55em;border-width:1px}
+  .sign-one{left:40%;top:47%}
+  .sign-two{left:12%;top:24%}
+  .sign-chat{left:1.5%;top:50%}
+  .sign-exit{left:3%;top:80%}
+}
+.chat-note{position:absolute;z-index:5;right:2%;bottom:5%;max-width:min(340px,72%);margin:0;
+  padding:10px 14px;border:1px solid #6b5836;border-radius:6px;background:rgba(12,14,18,.88);
+  color:#f0dfae;font-size:clamp(12px,1.4vw,16px);display:none}
+.chat-note.open{display:block}
+.videos{max-width:1100px;margin:0 auto;padding:34px 18px 10px;display:grid;gap:30px}
+.videos figure{margin:0}
+.videos figcaption{font:700 clamp(14px,2vw,19px) Georgia,serif;letter-spacing:.08em;color:#e6cf96;margin:0 0 8px}
+.videos video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #3a3f4a;border-radius:8px;
+  box-shadow:0 14px 34px rgba(0,0,0,.7)}
+.gallery{max-width:1240px;margin:0 auto;padding:36px 18px 56px}
+.gallery h2{font:700 clamp(19px,3vw,30px) Georgia,serif;letter-spacing:.1em;color:#e6cf96;text-align:center;margin:0 0 24px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.spot{margin:0;text-align:center}
+.spot .frame{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden;
+  background:linear-gradient(160deg,#141922,#0a0d13);border:1px dashed #57503e;border-radius:6px;
+  box-shadow:0 12px 28px rgba(0,0,0,.65)}
+.spot img{display:block;width:100%;height:100%;object-fit:cover}
+.spot .missing{display:none;padding:16px;color:#cbbd93;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.spot.is-missing .missing{display:block}
+.spot.is-missing img{display:none}
+.spot figcaption{margin-top:9px;color:#d8c491;font-size:14px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="wall" aria-label="Quote Challenge seaside wall entrance">
+  <div class="banner" aria-hidden="true">
+    <div class="banner-track">WELCOME TO QUOTE CHALLENGE &nbsp;•&nbsp; THE QUOTES ARE OVERFLOWING AND WE WISH YOU A HAPPY HOLIDAY SEASON &nbsp;•&nbsp; QC IS ALWAYS DREAMING UP FUN FOR YOU SO TUNE UP YOUR MIND AND ENJOY THE TRIP DOWN MEMORY LANE!</div>
+  </div>
+
+  <a class="sign sign-one" href="https://jtack6769.github.io/Quote_challenge/one-player.html"
+     aria-label="One player: go into the cave to start a one-player game">1 PLAYER &#9660;<small>into the cave</small></a>
+
+  <a class="sign sign-two" href="https://jtack6769.github.io/Quote_challenge/two-player.html"
+     aria-label="Two players: take the creepy weak rope up the wall to play two-player">&#8599; 2 PLAYER<small>up the rope</small></a>
+
+  <button class="sign sign-chat" type="button" id="chatSign" aria-expanded="false" aria-controls="chatNote"
+     aria-label="Chat room, off to the left. Not built yet.">&#8592; CHAT ROOM<small>not built yet</small></button>
+
+  <button class="sign sign-exit" type="button" id="exitSign"
+     aria-label="Exit: go back the way we came">&#8592; EXIT<small>back the way we came</small></button>
+
+  <p class="chat-note" id="chatNote" role="status">That way leads to the chat room, and it isn't built yet. The cave and the rope are ready when you are.</p>
+</header>
+
+<main class="videos" aria-label="Videos">
+  <figure>
+    <figcaption>MP4 placeholder 1</figcaption>
+    <video controls preload="none"><source src="video-1.mp4" type="video/mp4"></video>
+  </figure>
+  <figure>
+    <figcaption>MP4 placeholder 2</figcaption>
+    <video controls preload="none"><source src="video-2.mp4" type="video/mp4"></video>
+  </figure>
+  <figure>
+    <figcaption>MP4 placeholder 3</figcaption>
+    <video controls preload="none"><source src="video-3.mp4" type="video/mp4"></video>
+  </figure>
+  <figure>
+    <figcaption>MP4 placeholder 4</figcaption>
+    <video controls preload="none"><source src="video-4.mp4" type="video/mp4"></video>
+  </figure>
+</main>
+
+<section class="gallery" aria-label="Picture gallery">
+  <h2>ON THE WALL</h2>
+  <div class="gallery-grid">
+    <figure class="spot"><div class="frame"><img src="gallery-1.jpg" alt="Gallery picture 1" loading="lazy"><span class="missing"></span></div><figcaption>Picture 1</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-2.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing"></span></div><figcaption>Picture 2</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-3.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing"></span></div><figcaption>Picture 3</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-4.jpg" alt="Gallery picture 4" loading="lazy"><span class="missing"></span></div><figcaption>Picture 4</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-5.jpg" alt="Gallery picture 5" loading="lazy"><span class="missing"></span></div><figcaption>Picture 5</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-6.jpg" alt="Gallery picture 6" loading="lazy"><span class="missing"></span></div><figcaption>Picture 6</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-7.jpg" alt="Gallery picture 7" loading="lazy"><span class="missing"></span></div><figcaption>Picture 7</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="gallery-8.jpg" alt="Gallery picture 8" loading="lazy"><span class="missing"></span></div><figcaption>Picture 8</figcaption></figure>
+  </div>
+</section>
+
+<script>
+const chatSign=document.getElementById('chatSign');
+const chatNote=document.getElementById('chatNote');
+chatSign.addEventListener('click',()=>{
+  const open=chatNote.classList.toggle('open');
+  chatSign.setAttribute('aria-expanded',String(open));
+});
+document.getElementById('exitSign').addEventListener('click',()=>{
+  if(window.history.length>1){window.history.back();}
+  else{window.location.href='https://jtack6769.github.io/Quote_challenge/';}
+});
+document.querySelectorAll('.spot').forEach(spot=>{
+  const img=spot.querySelector('img');
+  const label=spot.querySelector('.missing');
+  const showMissing=()=>{
+    label.textContent='Picture not found yet: '+img.getAttribute('src')+' — drop that file beside this page to fill this spot.';
+    spot.classList.add('is-missing');
+  };
+  img.addEventListener('error',showMissing);
+  img.addEventListener('load',()=>spot.classList.remove('is-missing'));
+  if(img.complete&&img.naturalWidth===0){showMissing();}
+});
+</script>
+</body>
+</html>
