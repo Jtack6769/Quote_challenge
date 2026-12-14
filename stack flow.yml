@@ -1,0 +1,11 @@
+# Source - https://stackoverflow.com/q/68355527
+# Posted by 10raw
+# Retrieved 2026-12-14, License - CC BY-SA 4.0
+
+name: Test
+on: push
+jobs:
+  Test1:
+    runs-on: selfhosted-linux # This should run on this self hosted runner only
+    steps:
+      - uses: actions/checkout@v2
