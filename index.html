@@ -17,13 +17,18 @@ body{overflow-wrap:break-word;background:#05070c url('image_76c4d2c5.jpg') cente
           mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .banner-track{display:inline-block;white-space:nowrap;padding-left:100%;
   font:700 clamp(13px,2.6vw,44px)/1.25 Georgia,'Times New Roman',serif;letter-spacing:.14em;
-  color:rgba(255,226,160,.52);mix-blend-mode:screen;
-  text-shadow:0 0 6px rgba(255,190,90,.35),0 0 22px rgba(255,150,50,.22),0 2px 3px rgba(0,0,0,.65);
-  animation:banner-scroll 46s linear infinite}
+  color:rgba(255,226,160,.72);mix-blend-mode:screen;
+  text-shadow:0 0 6px rgba(255,190,90,.45),0 0 22px rgba(255,150,50,.28),0 2px 3px rgba(0,0,0,.75);
+  animation:banner-scroll 32s linear infinite}
 .wall:hover .banner-track,.wall:focus-within .banner-track{animation-play-state:paused}
-@keyframes banner-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes banner-scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-200%)}
+}
 @media(prefers-reduced-motion:reduce){
   .banner-track{animation:none;padding-left:0;white-space:normal;text-align:center}
+  .spot,.spot img{transition:none !important}
+  .spot:hover,.spot:hover img{transform:none !important}
 }
 .sign{position:absolute;z-index:4;display:inline-block;text-decoration:none;cursor:pointer;
   font:700 clamp(9px,1.35vw,21px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:.06em;
@@ -49,27 +54,39 @@ body{overflow-wrap:break-word;background:#05070c url('image_76c4d2c5.jpg') cente
   .sign-chat{left:1.5%;top:50%}
   .sign-exit{left:3%;top:80%}
 }
-.chat-note{position:absolute;z-index:5;right:2%;bottom:5%;max-width:min(340px,72%);margin:0;
-  padding:10px 14px;border:1px solid #6b5836;border-radius:6px;background:rgba(12,14,18,.88);
+.chat-note{position:absolute;z-index:5;right:2%;bottom:5%;max-width:min(360px,78%);margin:0;
+  padding:10px 14px;border:1px solid #6b5836;border-radius:6px;background:rgba(12,14,18,.92);
   color:#f0dfae;font-size:clamp(12px,1.4vw,16px);display:none}
 .chat-note.open{display:block}
-.videos{max-width:1100px;margin:0 auto;padding:34px 18px 10px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.videos{max-width:880px;margin:0 auto;padding:30px 18px 10px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:640px){.videos{grid-template-columns:1fr}}
 .videos figure{margin:0}
-.videos figcaption{font:700 clamp(14px,2vw,19px) Georgia,serif;letter-spacing:.08em;color:#e6cf96;margin:0 0 8px}
+.videos figcaption{font:700 clamp(12px,1.7vw,16px) Georgia,serif;letter-spacing:.08em;color:#e6cf96;margin:0 0 7px}
 .videos video{display:block;width:100%;aspect-ratio:16/9;background:transparent;border:none;border-radius:0;outline:none;box-shadow:none}
-.gallery{max-width:1240px;margin:0 auto;padding:36px 18px 56px}
+.gallery{max-width:1240px;margin:0 auto;padding:36px 18px 32px}
 .gallery h2{font:700 clamp(19px,3vw,30px) Georgia,serif;letter-spacing:.1em;color:#e6cf96;text-align:center;margin:0 0 24px}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
-.spot{margin:0;text-align:center}
-  <a class="sign chat room" href="https://jtack6769.github.io/Quote_challenge/chat.html"
+.spot{margin:0;text-align:center;transition:transform .24s ease,filter .24s ease}
+.spot:hover{transform:translateY(-8px);filter:drop-shadow(0 12px 18px rgba(0,0,0,.75))}
+.spot.recommended{outline:2px solid #f0cf82;border-radius:6px;padding:6px;background:rgba(255,205,110,.08)}
 .spot .frame{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden;
-  background:transparent;border:none;border-radius:0;box-shadow:none}
-.spot img{display:block;width:100%;height:100%;object-fit:cover}
+  background:transparent;border:none;border-radius:4px;box-shadow:none}
+.spot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .24s ease}
+.spot:hover img{transform:translateY(-3px) scale(1.02)}
 .spot .missing{display:none;padding:16px;color:#cbbd93;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .spot.is-missing .missing{display:block}
 .spot.is-missing img{display:none}
 .spot figcaption{margin-top:9px;color:#d8c491;font-size:14px;letter-spacing:.06em}
+.recs{max-width:1240px;margin:0 auto 56px;padding:18px;border:1px solid #4a3a20;border-radius:6px;background:rgba(12,15,22,.82)}
+.recs h2{margin:0 0 12px;font:700 clamp(17px,2.4vw,24px) Georgia,serif;color:#e6cf96;letter-spacing:.08em}
+.rec-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.rec-btn{cursor:pointer;padding:8px 14px;border:1px solid #7a6136;border-radius:4px;background:#2a2012;color:#f3e3ba;font-weight:700}
+.rec-btn:hover,.rec-btn.active{background:#5d4a33;outline:2px solid #ffe9a8}
+.rec-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.rec-card{padding:12px;border:1px solid #3c2f1b;border-radius:4px;background:#0b0e15}
+.rec-card strong{display:block;color:#f3e3ba;margin-bottom:4px}
+.rec-card span{display:block;font-size:13px;color:#cbbd93;margin-bottom:8px}
+.rec-card a{color:#ffe08a;font-size:13px}
 </style>
 </head>
 <body>
@@ -92,7 +109,7 @@ body{overflow-wrap:break-word;background:#05070c url('image_76c4d2c5.jpg') cente
 <main class="videos" aria-label="Videos">
   <figure>
     <figcaption>SCROLLING MARQUEE WELCOME TO QUOTE CHALLENGE 8.0</figcaption>
-    <video controls preload="none"><source src="scrolling_marquee_scrolls" type="video/mp4"></video>
+    <video controls preload="none"><source src="scrolling_marquee_scrolls.mp4" type="video/mp4"></video>
   </figure>
   <figure>
     <figcaption>VIDEO WATCH IF YOU NEED SOME REFRESHING</figcaption>
@@ -112,41 +129,145 @@ body{overflow-wrap:break-word;background:#05070c url('image_76c4d2c5.jpg') cente
   </figure>
 </main>
 <section class="gallery" aria-label="Picture gallery">
-  <figure class="spot" style="max-width:185px;margin:0 auto 26px">
+  <figure class="spot" style="max-width:185px;margin:0 auto 26px" data-tags="theater,event">
     <div class="frame"><a href="https://jtack6769.github.io/qcevent/"><img src="coackroach.gif" alt="Energetic hyper active grinning Cokeroach ready to get outside"></a></div>
     <figcaption>Drive-In Theater</figcaption>
   </figure>
 
   <h2>ON THE WALL</h2>
   <div class="gallery-grid">
-    <figure class="spot"><div class="frame"><img src="robin.jpeg" alt="Gallery picture 1" loading="lazy"><span class="missing"></span></div><figcaption>Picture 1</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="cloak.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing"></span></div><figcaption>Picture 2</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="image_fb53680d.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing"></span></div><figcaption>Picture 3</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="gallery-4.jpg" alt="Gallery picture 4" loading="lazy"><span class="missing"></span></div><figcaption>Picture 4</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="gallery-5.jpg" alt="Gallery picture 5" loading="lazy"><span class="missing"></span></div><figcaption>Picture 5</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="gallery-6.jpg" alt="Gallery picture 6" loading="lazy"><span class="missing"></span></div><figcaption>Picture 6</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="gallery-7.jpg" alt="Gallery picture 7" loading="lazy"><span class="missing"></span></div><figcaption>Picture 7</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src="real-heros.png" alt="Gallery picture 8" loading="lazy"><span class="missing"></span></div><figcaption>Picture 8</figcaption></figure>
+    <figure class="spot" data-tags="solo,classic"><div class="frame"><img src="robin.jpeg" alt="Gallery picture 1" loading="lazy"><span class="missing"></span></div><figcaption>Picture 1</figcaption></figure>
+    <figure class="spot" data-tags="duo,classic"><div class="frame"><img src="cloak.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing"></span></div><figcaption>Picture 2</figcaption></figure>
+    <figure class="spot" data-tags="solo,holiday"><div class="frame"><img src="image_fb53680d.jpg" alt="Gallery picture 3" loading="lazy"><span class="missing"></span></div><figcaption>Picture 3</figcaption></figure>
+    <figure class="spot" data-tags="duo,theater"><div class="frame"><img src="gallery-4.jpg" alt="Gallery picture 4" loading="lazy"><span class="missing"></span></div><figcaption>Picture 4</figcaption></figure>
+    <figure class="spot" data-tags="solo,theater"><div class="frame"><img src="gallery-5.jpg" alt="Gallery picture 5" loading="lazy"><span class="missing"></span></div><figcaption>Picture 5</figcaption></figure>
+    <figure class="spot" data-tags="holiday,classic"><div class="frame"><img src="gallery-6.jpg" alt="Gallery picture 6" loading="lazy"><span class="missing"></span></div><figcaption>Picture 6</figcaption></figure>
+    <figure class="spot" data-tags="duo,holiday"><div class="frame"><img src="gallery-7.jpg" alt="Gallery picture 7" loading="lazy"><span class="missing"></span></div><figcaption>Picture 7</figcaption></figure>
+    <figure class="spot" data-tags="solo,classic"><div class="frame"><img src="real-heros.png" alt="Gallery picture 8" loading="lazy"><span class="missing"></span></div><figcaption>Picture 8</figcaption></figure>
   </div>
 </section>
+<section class="recs" aria-label="Recommended Picks">
+  <h2>RECOMMENDED FOR YOU</h2>
+  <div class="rec-controls" id="recControls">
+    <button class="rec-btn" type="button" data-pick="solo">Solo Run</button>
+    <button class="rec-btn" type="button" data-pick="duo">2-Player Rope</button>
+    <button class="rec-btn" type="button" data-pick="holiday">Christmas Special</button>
+    <button class="rec-btn" type="button" data-pick="theater">Drive-In &amp; Wall</button>
+  </div>
+  <div class="rec-results" id="recResults"></div>
+</section>
 <script>
-const chatSign=document.getElementById('chatSign');
-const chatNote=document.getElementById('chatNote');
-chatSign.addEventListener('click',()=>{
-  const open=chatNote.classList.toggle('open');
-  chatSign.setAttribute('aria-expanded',String(open));
+const PRODUCTS_AND_MODES = [
+  {
+    id: 'one-player',
+    title: '1 PLAYER — Into the Cave',
+    desc: 'Solo quote challenge session.',
+    url: 'https://jtack6769.github.io/Quote_challenge/one-player.html',
+    tags: ['solo', 'classic']
+  },
+  {
+    id: 'two-player',
+    title: '2 PLAYER — Up the Rope',
+    desc: 'Head-to-head two-player mode.',
+    url: 'https://jtack6769.github.io/Quote_challenge/two-player.html',
+    tags: ['duo', 'classic']
+  },
+  {
+    id: 'drive-in',
+    title: 'Drive-In Theater Event',
+    desc: 'Outdoor screen & gathering hub.',
+    url: 'https://jtack6769.github.io/qcevent/',
+    tags: ['theater', 'duo', 'solo']
+  },
+  {
+    id: 'christmas-pack',
+    title: 'Merry Christmas Holiday Pick',
+    desc: 'Seasonal quotes & holiday wall picks.',
+    url: '#christmasSign',
+    tags: ['holiday']
+  }
+];
+
+const chatSign = document.getElementById('chatSign');
+const chatNote = document.getElementById('chatNote');
+const christmasSign = document.getElementById('christmasSign');
+const recControls = document.getElementById('recControls');
+const recResults = document.getElementById('recResults');
+const spots = Array.from(document.querySelectorAll('.spot'));
+
+function showNote(text) {
+  chatNote.textContent = text;
+  chatNote.classList.add('open');
+  chatSign.setAttribute('aria-expanded', 'true');
+}
+
+chatSign.addEventListener('click', () => {
+  const isSameNote = chatNote.textContent.includes('chat room');
+  if (!isSameNote) {
+    showNote("That way leads to the chat room, and it isn't built yet. The cave and the rope are ready when you are.");
+    return;
+  }
+  const open = chatNote.classList.toggle('open');
+  chatSign.setAttribute('aria-expanded', String(open));
 });
-document.getElementById('exitSign').addEventListener('click',()=>{
-  if(window.history.length>1){window.history.back();}
-  else{window.location.href='https://jtack6769.github.io/Quote_challenge/';}
+
+document.getElementById('exitSign').addEventListener('click', () => {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = 'https://jtack6769.github.io/Quote_challenge/';
+  }
 });
-document.querySelectorAll('.spot').forEach(spot=>{
-  const img=spot.querySelector('img');
-  if(!img)return;
-  const label=spot.querySelector('.missing');
-  const showMissing=()=>{
-    if(label){label.textContent='Missing file: '+img.getAttribute('src');}
+
+function renderRecommendations(tag) {
+  recControls.querySelectorAll('.rec-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pick === tag);
+  });
+
+  const matches = PRODUCTS_AND_MODES.filter(item => item.tags.includes(tag));
+  recResults.innerHTML = matches.map(item => `
+    <article class="rec-card">
+      <strong>${item.title}</strong>
+      <span>${item.desc}</span>
+      <a href="${item.url}">Open &rarr;</a>
+    </article>
+  `).join('');
+
+  spots.forEach(spot => {
+    const spotTags = (spot.dataset.tags || '').split(',').map(s => s.trim());
+    spot.classList.toggle('recommended', spotTags.includes(tag));
+  });
+}
+
+christmasSign.addEventListener('click', () => {
+  renderRecommendations('holiday');
+  showNote('Merry Christmas special picks highlighted below and on the wall.');
+});
+
+recControls.addEventListener('click', (e) => {
+  const btn = e.target.closest('.rec-btn');
+  if (!btn) return;
+  renderRecommendations(btn.dataset.pick);
+});
+
+spots.forEach(spot => {
+  const img = spot.querySelector('img');
+  if (!img) return;
+  const label = spot.querySelector('.missing');
+  const showMissing = () => {
+    if (label) {
+      label.textContent = 'Missing file: ' + img.getAttribute('src');
+    }
     spot.classList.add('is-missing');
   };
-  img.addEventListener('error',showMissing);
-  img.addEventListener('load',()=>spot.classList
+  img.addEventListener('error', showMissing);
+  img.addEventListener('load', () => spot.classList.remove('is-missing'));
+  if (img.complete && img.naturalWidth === 0) {
+    showMissing();
+  }
+});
+
+renderRecommendations('solo');
+</script>
+</body>
+</html>
