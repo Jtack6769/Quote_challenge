@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#05070c;color:#e8e2d4;font-family:system-ui,Arial,sans-serif}
-body{overflow-wrap:break-word}
+body{overflow-wrap:break-word;background:#05070c url('rocky-fall.png') center/cover no-repeat fixed}
 .wall{position:relative;width:100%;max-width:1900px;margin:auto;aspect-ratio:2736/912;overflow:hidden;
   background:#0a0d13 url('rocky-fall.png') center/cover no-repeat}
 .wall::after{content:"";position:absolute;inset:auto 0 0 0;height:14%;pointer-events:none;
@@ -41,6 +41,7 @@ body{overflow-wrap:break-word}
 .sign-two{left:15.5%;top:27%;transform:rotate(2deg)}
 .sign-chat{left:2.5%;top:52%;transform:rotate(-2.4deg)}
 .sign-exit{left:5%;top:82%;transform:rotate(1.4deg)}
+.sign-christmas{right:2.5%;top:52%;transform:rotate(2.4deg)}
 @media(max-width:640px){
   .sign{padding:.45em .55em;border-width:1px}
   .sign-one{left:40%;top:47%}
@@ -56,15 +57,13 @@ body{overflow-wrap:break-word}
 @media(max-width:640px){.videos{grid-template-columns:1fr}}
 .videos figure{margin:0}
 .videos figcaption{font:700 clamp(14px,2vw,19px) Georgia,serif;letter-spacing:.08em;color:#e6cf96;margin:0 0 8px}
-.videos video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:6px ridge #8a6d3b;border-radius:10px;outline:2px solid #241a0d;
-  box-shadow:0 14px 34px rgba(0,0,0,.7),inset 0 0 0 2px #000}
+.videos video{display:block;width:100%;aspect-ratio:16/9;background:transparent;border:none;border-radius:0;outline:none;box-shadow:none}
 .gallery{max-width:1240px;margin:0 auto;padding:36px 18px 56px}
 .gallery h2{font:700 clamp(19px,3vw,30px) Georgia,serif;letter-spacing:.1em;color:#e6cf96;text-align:center;margin:0 0 24px}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 .spot{margin:0;text-align:center}
 .spot .frame{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden;
-  background:linear-gradient(160deg,#141922,#0a0d13);border:1px dashed #57503e;border-radius:6px;
-  box-shadow:0 12px 28px rgba(0,0,0,.65)}
+  background:transparent;border:none;border-radius:0;box-shadow:none}
 .spot img{display:block;width:100%;height:100%;object-fit:cover}
 .spot .missing{display:none;padding:16px;color:#cbbd93;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .spot.is-missing .missing{display:block}
@@ -73,27 +72,21 @@ body{overflow-wrap:break-word}
 </style>
 </head>
 <body>
-}
 <header class="wall" aria-label="Quote Challenge seaside wall entrance">
   <div class="banner" aria-hidden="true">
     <div class="banner-track">WELCOME TO QUOTE CHALLENGE 8.0 &nbsp;•&nbsp; WE HERE AT QUOTE CHALLENGE WISH YOU ALL A MERRY CHRISTMAS AND A HAPPY NEW YEAR!&nbsp;•&nbsp; NOW TURN YOUR BRAIN ON AND START REMEMBERING!</div>
   </div>
-
-  <a class="sign sign-one" href="https://jtack6769.github.io/Quote_challenge/one-player.html"
-     aria-label="One player: go into the cave to start a one-player game">1 PLAYER &#9660;<small>into the cave</small></a>
-
-  <a class="sign sign-two" href="https://jtack6769.github.io/Quote_challenge/two-player.html"
-     aria-label="Two players: take the creepy weak rope up the wall to play two-player">&#8599; 2 PLAYER<small>up the rope</small></a>
-
-  <button class="sign sign-chat" type="button" id="chatSign" aria-expanded="false" aria-controls="chatNote"
-     aria-label="Chat room, off to the left. Not built yet.">&#8592; CHAT ROOM<small>ALMOST FINISHED</small></button>
-
-  <button class="sign sign-exit" type="button" id="exitSign"
-     aria-label="Exit: go back the way YOU came">&#8592; EXIT<small>back the way we came</small></button>
-
+<a class="sign sign-one" href="https://jtack6769.github.io/Quote_challenge/one-player.html"
+     aria-label="One player: go into the cave to start a one-player game">1 PLAYER &#9660;into the cave
+<a class="sign sign-two" href="https://jtack6769.github.io/Quote_challenge/two-player.html"
+     aria-label="Two players: take the creepy weak rope up the wall to play two-player">&#8599; 2 PLAYERup the rope
+<button class="sign sign-chat" type="button" id="chatSign" aria-expanded="false" aria-controls="chatNote"
+     aria-label="Chat room, off to the left. Not built yet.">&#8592; CHAT ROOMALMOST FINISHED
+<button class="sign sign-exit" type="button" id="exitSign"
+     aria-label="Exit: go back the way YOU came">&#8592; EXITback the way we came
+&#127876; MERRY CHRISTMASspecial game
   <p class="chat-note" id="chatNote" role="status">That way leads to the chat room, and it isn't built yet. The cave and the rope are ready when you are.</p>
 </header>
-
 <main class="videos" aria-label="Videos">
   <figure>
     <figcaption>SCROLLING MARQUEE WELCOME TO QUOTE CHALLENGE 8.0</figcaption>
@@ -111,22 +104,14 @@ body{overflow-wrap:break-word}
     <figcaption>NEW WELCOME SIGN</figcaption>
     <video controls preload="none"><source src="fireballlogo.mp4" type="video/mp4"></video>
   </figure>
-  <figcaption>COMING SOON</figcaption>
+  <figure>
+    <figcaption>COMING SOON</figcaption>
     <video controls preload="none"><source src="coming-soon~3.mp4" type="video/mp4"></video>
   </figure>
-  <figure>
-    <figcaption>NEW ANIMATED WELCOME SIGN</figcaption>
-    <video controls preload="none"><source src="the_plaque_itself_needs_to_59505fb5.jpg" type="video/mp4"></video>
-  </figure>
 </main>
-
 <section class="gallery" aria-label="Picture gallery">
-  
-<figure class="spot"><div class="frame"><img<a href="https://jtack6769.github.io/qcevent/" target="_ rel="own frame">
-  <img src="https://github.com/Jtack6769/Quote_challenge/blob/main/coackroach.gif?raw=true,-coming%2Dsoon~3" alt="Energetic hyper active grinning Cokeroach ready to get outside" width="650">
-</a>
-  
-  <h2>ON THE WALL</h2>
+<figure class="spot" style="max-width:340px;margin:0 auto 26px"><div class="frame"><a href="https://jtack6769.github.io/qcevent/"><img src="coackroach.gif" alt="Energetic hyper active grinning Cokeroach ready to get outside"></a></div><figcaption>Drive-In Theater</figcaption></figure>
+ON THE WALL
   <div class="gallery-grid">
     <figure class="spot"><div class="frame"><img src="robin.jpeg" alt="Gallery picture 1" loading="lazy"><span class="missing"></span></div><figcaption>Picture 1</figcaption></figure>
     <figure class="spot"><div class="frame"><img src="cloak.jpg" alt="Gallery picture 2" loading="lazy"><span class="missing"></span></div><figcaption>Picture 2</figcaption></figure>
@@ -135,10 +120,9 @@ body{overflow-wrap:break-word}
     <figure class="spot"><div class="frame"><img src="gallery-5.jpg" alt="Gallery picture 5" loading="lazy"><span class="missing"></span></div><figcaption>Picture 5</figcaption></figure>
     <figure class="spot"><div class="frame"><img src="gallery-6.jpg" alt="Gallery picture 6" loading="lazy"><span class="missing"></span></div><figcaption>Picture 6</figcaption></figure>
     <figure class="spot"><div class="frame"><img src="gallery-7.jpg" alt="Gallery picture 7" loading="lazy"><span class="missing"></span></div><figcaption>Picture 7</figcaption></figure>
-    <figure class="spot"><div class="frame"><img src=""real-heros.png" alt="Gallery picture 8" loading="lazy"><span class="missing"></span></div><figcaption>Picture 8</figcaption></figure>
+    <figure class="spot"><div class="frame"><img src="real-heros.png" alt="Gallery picture 8" loading="lazy"><span class="missing"></span></div><figcaption>Picture 8</figcaption></figure>
   </div>
 </section>
-
 <script>
 const chatSign=document.getElementById('chatSign');
 const chatNote=document.getElementById('chatNote');
