@@ -1,0 +1,7 @@
+- name: Setup HashiCorp Boundary
+  # You may pin to the exact commit or the version.
+  # uses: hashicorp/setup-boundary@8373fde01681beb0bfa40e3d3e9a84f3a3cb8283
+  uses: hashicorp/setup-boundary@v1.1.0
+  with:
+    # The Boundary version to install and add to PATH.
+    version: # default is latest
