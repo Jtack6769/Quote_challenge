@@ -50,8 +50,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
-  contents: code-quality: 
+  contents: read 
   actions: write
 
 jobs:
