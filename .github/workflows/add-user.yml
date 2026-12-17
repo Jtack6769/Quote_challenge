@@ -1,0 +1,27 @@
+- name: Download a Build Artifact
+  uses: actions/download-artifact@v8.0.2
+  with:
+    # Name of the artifact to download. If unspecified, all artifacts for the run are downloaded.
+    name: # optional
+    # IDs of the artifacts to download, comma-separated. Either inputs `artifact-ids` or `name` can be used, but not both.
+    artifact-ids: # optional
+    # Destination path. Supports basic tilde expansion. Defaults to $GITHUB_WORKSPACE
+    path: # optional
+    # A glob pattern matching the artifacts that should be downloaded. Ignored if name is specified.
+    pattern: # optional
+    # When multiple artifacts are matched, this changes the behavior of the destination directories. If true, the downloaded artifacts will be in the same directory specified by path. If false, the downloaded artifacts will be extracted into individual named directories within the specified path.
+    merge-multiple: # optional, default is false
+    # The GitHub token used to authenticate with the GitHub API. This is required when downloading artifacts from a different repository or from a different workflow run. If this is not specified, the action will attempt to download artifacts from the current repository and the current workflow run.
+    github-token: # optional
+    # The repository owner and the repository name joined together by "/". If github-token is specified, this is the repository that artifacts will be downloaded from.
+    repository: # optional, default is ${{ github.repository }}
+    # The id of the workflow run where the desired download artifact was uploaded from. If github-token is specified, this is the run that artifacts will be downloaded from.
+    run-id: # optional, default is ${{ github.run_id }}
+    # If true, the downloaded artifact will not be automatically extracted/decompressed. This is useful when you want to handle the artifact as-is without extraction.
+    skip-decompress: # optional, default is false
+    # The behavior when a downloaded artifact's digest does not match the expected digest. Options: ignore, info, warn, error. Default is error which will fail the action.
+    digest-mismatch: # optional, default is error
+
+
+l' (Debian/Ubuntu) vs 'busybox' (Alpine) adduser.    # adduser lives in /usr/sbin, which is not on a normal user's PATH,    # so fall back to the absolute path when probing.    my_adduser_bin=$(command -v adduser 2> /dev/null || printf '%s' "/usr/sbin/adduser")    my_adduser_flavor="busybox"    if "$my_adduser_bin" --help 2>&1 | grep -q -- --disabled-password; then        my_adduser_flavor="perl"@@ -105,19 +105,37 @@ main() {        exit 2    fi    my_uid=$($cmd_sudo id -u "$my_new_user" 2> /dev/null || true)    if test -n "$my_uid"; then        echo >&2 "User '${my_new_user}' already exists; configuring it."    else        if test "perl" = "$my_adduser_flavor"; then            $cmd_sudo "$my_adduser_bin" --disabled-password --gecos '' "$my_new_user"        else            # BusyBox adduser has no long options: -D (no password).            # Its defaults match what we want: home /home/USER, shell /bin/sh.            $cmd_sudo "$my_adduser_bin" -D "$my_new_user"        fi    fi    # PAM rejects locked accounts even for key-based logins.    my_shadow_pass=$(        $cmd_sudo grep "^${my_new_user}:" /etc/shadow |            cut -d: -f2 ||            true    )    case "${my_shadow_pass}" in        '' | '!'* | '*'*)            # 32 random hex chars, busybox-safe (no openssl required)            my_password=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')            printf '%s\n%s' "${my_password}" "${my_password}" | $cmd_sudo passwd "$my_new_user"            ;;    esac    # make 'app' a sudo-er (admin)    if ! $cmd_sudo id -nG "$my_new_user" | tr ' ' '\n' | grep -qx "$my_admin_group"; then        $cmd_sudo "$my_adduser_bin" "$my_new_user" "$my_admin_group"    fi    # only write sudoers if sudo is installed (minimal images ship without it)    if command -v sudo > /dev/null; then        $cmd_sudo mkdir -p /etc/sudoers.d
+0 commit commentsComments0
