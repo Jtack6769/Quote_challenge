@@ -4,7 +4,7 @@ Thanks for helping improve Quote Challenge. The project is a static HTML/CSS/Jav
 
 ## Before editing
 
-- `index.html` is the published landing page. Other similarly named HTML files may be prototypes or saved iterations; don't assume they are interchangeable.
+- `` is the published landing page. Other similarly named HTML files may be prototypes or saved iterations; don't assume they are interchangeable.
 - Pages refer to images, audio, video, and other pages by relative paths. Search for references before moving or renaming any file.
 - Keep changes focused. Avoid deleting backups, experiments, or media unless you have confirmed they are unused and intended for removal.
 - Confirm you have permission to publish any third-party images, clips, audio, and other media you add. Add attribution where required.
