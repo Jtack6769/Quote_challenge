@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Challenge — Art Page</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#101826;color:#fff3c6;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+  header{text-align:center;padding:26px 12px 6px}
+  header h1{margin:0;font:900 clamp(26px,6vw,48px)/1.1 Georgia,serif;letter-spacing:.12em;color:#ffe34d}
+  header p{margin:8px 0 0;color:#ffd9a0;font-weight:700}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:18px 12px}
+  nav a{min-height:52px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 20px;border:2px solid #d9b354;border-radius:10px;background:linear-gradient(180deg,#8c1626,#5a0a14);color:#fff3c6;text-decoration:none;font-weight:900;letter-spacing:.06em}
+  nav a small{font-weight:600;font-size:11px;color:#ffd9a0;letter-spacing:.08em}
+  nav a:hover{background:linear-gradient(180deg,#b01e32,#6e0d1a)}
+  h2{text-align:center;margin:26px 0 4px;font:900 clamp(20px,4vw,30px) Georgia,serif;color:#ffe34d;letter-spacing:.08em}
+  .wall{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:18px 14px}
+  .spot{width:min(44%,420px);margin:0;padding:10px;border:5px ridge #d9b354;background:#14100b}
+  .spot.wide{width:min(92%,860px)}
+  .spot img,.spot video{display:block;width:100%;height:auto}
+  .spot figcaption{padding:9px 4px 4px;text-align:center;font:700 15px Georgia,serif;color:#ffe9a8}
+  .empty{display:grid;place-items:center;aspect-ratio:16/10;background:#1b2740;color:#9db8df;font-weight:700;text-align:center;padding:10px}
+  footer{text-align:center;padding:16px;color:#96a8c3;font-size:12px}
+</style>
+</head>
+<body>
+  <header>
+    <h1>THE ART PAGE</h1>
+    <p>Quote Challenge artwork, banners, and little-man doodads — by QC Challenger</p>
+  </header>
+
+  <nav aria-label="Main">
+    <a href="index.html">Home<small>Arena Gate</small></a>
+    <a href="https://jtack6769.github.io/Quote_challenge/one-player.html">Player One<small>Theater One</small></a>
+    <a href="https://jtack6769.github.io/Quote_challenge/two-player.html">Player Two<small>Theater Two</small></a>
+    <a href="https://jtack6769.github.io/qcevent/">Drive-In<small>Outdoor Theater</small></a>
+    <a href="https://jtack6769.github.io/Quote_challenge/chat.html">Chat Room<small>Talk Movies</small></a>
+    <a href="mailto:recrepgh01@gmail.com">Email<small>Say Hello</small></a>
+  </nav>
+
+  <h2>Gladiator</h2>
+  <section class="wall" aria-label="Gladiator art">
+    <figure class="spot">
+      <img src="gladiator-shield.jpg" alt="Gladiator shield, By Qc Challenger" loading="lazy">
+      <figcaption>The Shield</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="arena-gate.jpg" alt="Arena gate, two gladiators facing off before the crowd" loading="lazy">
+      <figcaption>Arena Gate</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="arena-wide.jpg" alt="Wide arena, gladiators under the canvas shade" loading="lazy">
+      <figcaption>The Arena</figcaption>
+    </figure>
+    <figure class="spot">
+      <video src="gladiator-ad-web.mp4" poster="gladiator-ad-poster.jpg" controls playsinline preload="metadata" aria-label="Quote Challenge play-now video"></video>
+      <figcaption>Play Now</figcaption>
+    </figure>
+    <figure class="spot wide">
+      <video src="gladiator-banner-web.mp4" poster="gladiator-banner-poster.jpg" controls playsinline preload="metadata" aria-label="Battering ram banner video"></video>
+      <figcaption>The Banner</figcaption>
+    </figure>
+  </section>
+
+  <h2>Front Door</h2>
+  <section class="wall" aria-label="Front door art">
+    <figure class="spot">
+      <img src="front-door.jpg" alt="Cockroach on a flaming marquee, yellow brick road to the Emerald City" loading="lazy">
+      <figcaption>Front Door</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="wallpaper-down.jpg" alt="Cockroach busting through a movie screen" loading="lazy">
+      <figcaption>Through the Screen</figcaption>
+    </figure>
+  </section>
+
+  <h2>Little-Man Doodads</h2>
+  <section class="wall" aria-label="Little-man doodad videos">
+    <figure class="spot">
+      <video src="ticket-booth-admit-one-web.mp4" poster="ticket-booth-admit-one-poster.jpg" controls playsinline preload="metadata" aria-label="Little man at the ticket booth"></video>
+      <figcaption>Ticket Booth — Admit One</figcaption>
+    </figure>
+    <figure class="spot">
+      <video src="director-little-man-web.mp4" poster="director-little-man-poster.jpg" controls playsinline preload="metadata" aria-label="Little man the director"></video>
+      <figcaption>The Director</figcaption>
+    </figure>
+    <figure class="spot">
+      <video src="fair-cart-little-man-web.mp4" poster="fair-cart-little-man-poster.jpg" controls playsinline preload="metadata" aria-label="Little man at the fair cart"></video>
+      <figcaption>Fair Cart</figcaption>
+    </figure>
+    <figure class="spot">
+      <video src="dj-captain-archer-web.mp4" poster="dj-captain-archer-poster.jpg" controls playsinline preload="metadata" aria-label="Captain and Captain Archer at twin decks"></video>
+      <figcaption>Twin Decks</figcaption>
+    </figure>
+  </section>
+
+  <h2>Banner Wall</h2>
+  <section class="wall" aria-label="Banner holders">
+    <figure class="spot wide"><div class="empty">Banner holder — MP4</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot wide"><div class="empty">Banner holder — MP4</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot wide"><div class="empty">Banner holder — MP4</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot wide"><div class="empty">Banner holder — picture</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot wide"><div class="empty">Banner holder — picture</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot wide"><div class="empty">Banner holder — picture</div><figcaption>Coming Soon</figcaption></figure>
+  </section>
+
+  <h2>Picture Wall</h2>
+  <section class="wall" aria-label="Picture holders">
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">Picture holder</div><figcaption>Coming Soon</figcaption></figure>
+  </section>
+
+  <h2>MP4 Wall</h2>
+  <section class="wall" aria-label="MP4 holders">
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+    <figure class="spot"><div class="empty">MP4 holder</div><figcaption>Coming Soon</figcaption></figure>
+  </section>
+
+  <h2>Copy-and-Paste Holders</h2>
+  <section class="wall" aria-label="Blank holders to copy and paste">
+    <!-- COPY FROM HERE: picture holder. Change the file name and caption. -->
+    <figure class="spot">
+      <img src="your-picture.jpg" alt="Describe the picture" loading="lazy">
+      <figcaption>Caption</figcaption>
+    </figure>
+    <!-- COPY TO HERE -->
+    <!-- COPY FROM HERE: MP4 holder. Change the video name, poster name, and caption. -->
+    <figure class="spot">
+      <video src="your-video.mp4" poster="your-video-poster.jpg" controls playsinline preload="metadata" aria-label="Describe the video"></video>
+      <figcaption>Caption</figcaption>
+    </figure>
+    <!-- COPY TO HERE -->
+    <!-- COPY FROM HERE: wide banner holder, picture. Change the file name and caption. -->
+    <figure class="spot wide">
+      <img src="your-banner.jpg" alt="Describe the banner" loading="lazy">
+      <figcaption>Caption</figcaption>
+    </figure>
+    <!-- COPY TO HERE -->
+    <!-- COPY FROM HERE: wide banner holder, MP4. Change the video name, poster name, and caption. -->
+    <figure class="spot wide">
+      <video src="your-banner.mp4" poster="your-banner-poster.jpg" controls playsinline preload="metadata" aria-label="Describe the banner video"></video>
+      <figcaption>Caption</figcaption>
+    </figure>
+    <!-- COPY TO HERE -->
+  </section>
+
+  <footer>Quote Challenge by QC Challenger</footer>
+</body>
+</html>
