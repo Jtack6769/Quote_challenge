@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Challenge — Arena Gate</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#101826;color:#fff3c6;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+  .banner{position:relative}
+  .banner video{display:block;width:100%;height:auto}
+  .banner h1{position:absolute;left:50%;top:6%;transform:translateX(-50%);margin:0;padding:8px 26px;background:rgba(90,10,20,.82);border:3px solid #d9b354;border-radius:8px;color:#ffe34d;font:900 clamp(20px,5vw,44px)/1.1 Georgia,serif;letter-spacing:.12em;text-align:center;white-space:nowrap}
+  .banner p{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);margin:0;padding:6px 18px;background:rgba(16,24,38,.8);border:2px solid #d9b354;border-radius:999px;color:#fff3c6;font-weight:700;font-size:clamp(12px,2.4vw,18px);white-space:nowrap}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:18px 12px;background:linear-gradient(180deg,#3a0d16,#101826)}
+  nav a{min-height:52px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 20px;border:2px solid #d9b354;border-radius:10px;background:linear-gradient(180deg,#8c1626,#5a0a14);color:#fff3c6;text-decoration:none;font-weight:900;letter-spacing:.06em}
+  nav a small{font-weight:600;font-size:11px;color:#ffd9a0;letter-spacing:.08em}
+  nav a:hover{background:linear-gradient(180deg,#b01e32,#6e0d1a)}
+  .spots{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:22px 14px}
+  .spot{width:min(44%,340px);margin:0;padding:10px;border:5px ridge #d9b354;background:#14100b}
+  .spot img,.spot video{display:block;width:100%;height:auto}
+  .spot figcaption{padding:9px 4px 4px;text-align:center;font:700 15px Georgia,serif;color:#ffe9a8}
+  .empty{display:grid;place-items:center;aspect-ratio:16/10;background:#1b2740;color:#9db8df;font-weight:700;text-align:center;padding:10px}
+  .compliment{max-width:640px;margin:8px auto 26px;padding:20px;background:#e8e0cc;color:#2a2118;border:4px ridge #b09a6a;border-radius:6px;text-align:center}
+  .compliment h2{margin:0 0 6px;font:900 22px Georgia,serif}
+  .compliment p{margin:0 0 14px}
+  .compliment a{display:inline-block;padding:10px 22px;background:#8c1626;color:#fff3c6;border-radius:8px;text-decoration:none;font-weight:900}
+  footer{text-align:center;padding:16px;color:#96a8c3;font-size:12px}
+</style>
+</head>
+<body>
+  <header class="banner">
+    <video src="gladiator-banner-web.mp4" poster="gladiator-banner-poster.jpg" autoplay muted loop playsinline aria-label="Quote Challenge banner: battering ram, castle gate, and the yellow and red flag"></video>
+    <h1>QUOTE CHALLENGE</h1>
+    <p>Step into the arena. Name that line.</p>
+  </header>
+
+  <nav aria-label="Main">
+    <a href="index.html">Home<small>Arena Gate</small></a>
+    <a href="https://jtack6769.github.io/Quote_challenge/one-player.html">Player One<small>Theater One</small></a>
+    <a href="https://jtack6769.github.io/Quote_challenge/two-player.html">Player Two<small>Theater Two</small></a>
+    <a href="https://jtack6769.github.io/qcevent/">Drive-In<small>Outdoor Theater</small></a>
+    <a href="https://jtack6769.github.io/Quote_challenge/chat.html">Chat Room<small>Talk Movies</small></a>
+    <a href="mailto:recrepgh01@gmail.com">Email<small>Say Hello</small></a>
+  </nav>
+
+  <section class="spots" aria-label="Picture spots">
+    <figure class="spot">
+      <img src="gladiator-shield.jpg" alt="Gladiator shield, By Qc Challenger">
+      <figcaption>The Shield</figcaption>
+    </figure>
+    <figure class="spot">
+      <video src="gladiator-ad-web.mp4" poster="gladiator-ad-poster.jpg" controls playsinline preload="metadata" aria-label="Quote Challenge play-now video"></video>
+      <figcaption>Play Now</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="arena-wide.jpg" alt="Wide arena, gladiators under the canvas shade">
+      <figcaption>The Arena</figcaption>
+    </figure>
+    <figure class="spot">
+      <div class="empty">Picture spot<br>for the young people</div>
+      <figcaption>Coming Soon</figcaption>
+    </figure>
+  </section>
+
+  <section class="compliment">
+    <h2>Compliment Box</h2>
+    <p>Enjoying the games? Tell us what you liked. Compliments only — the arena crowd cheers here.</p>
+    <a href="mailto:recrepgh01@gmail.com?subject=Quote%20Challenge%20Compliment">Send a Compliment</a>
+  </section>
+
+  <footer>Quote Challenge by QC Challenger</footer>
+</body>
+</html>
