@@ -39,7 +39,8 @@ Notes:
   changes those names to real files, so they show empty until then.
 - Buttons: Home, Player One (live Quote Challenge one-player.html),
   Player Two (live Quote Challenge two-player.html), Drive-In (qcevent),
-  Chat Room (live Quote Challenge chat.html), Email (recrepgh01@gmail.com).
+  Chat Room (live Quote Challenge chat.html), Email (recrepgh01@gmail.com),
+  Art Page (index1.html).
   Player and Chat buttons point at the live Quote Challenge pages so they
   work while testing on Dinnerbell; change them back at transfer if wanted.
 - Compliment box mails recrepgh01@gmail.com.
